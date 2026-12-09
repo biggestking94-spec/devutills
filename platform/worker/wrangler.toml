@@ -1,0 +1,10 @@
+name = "devutills-api"
+main = "src/index.js"
+compatibility_date = "2026-12-09"
+
+[observability]
+enabled = true
+
+# Set APP_ORIGIN to the exact production origin after choosing your domain.
+# Example: https://devutills.example
+# Do not put API keys or passwords in this file.
