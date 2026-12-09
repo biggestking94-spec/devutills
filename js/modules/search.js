@@ -1,0 +1,3 @@
+import { $, $$ } from "./dom.js";
+export function bindSearch(onSearch) { $("#globalSearch").addEventListener("input", event => onSearch(event.target.value.trim().toLowerCase())); }
+export function filterTools(tools, query, category = "all") { return tools.filter(tool => { const matchesCategory = category === "all" || tool.category === category; const text = `${tool.name} ${tool.description} ${tool.id}`.toLowerCase(); return matchesCategory && (!query || text.includes(query)); }); }

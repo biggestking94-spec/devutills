@@ -1,0 +1,5 @@
+import { $ } from "./dom.js";
+import { CATEGORIES } from "../data/tools.js";
+import { TOOL_MODULES } from "../tools/registry.js";
+export function categoryName(category) { return CATEGORIES[category] || "أداة"; }
+export function renderTool(tool) { const panel = $("#toolPanel"); const module = TOOL_MODULES[tool.id]; panel.innerHTML = ""; if (!module) { panel.innerHTML = `<p class="helper-text">هذه الأداة غير مسجلة بعد. أضف وحدة لها داخل js/tools ثم سجلها في registry.js.</p>`; return; } try { module.mount({ root: panel, copy: async value => { try { await navigator.clipboard.writeText(String(value ?? "")); const { showToast } = await import("./dom.js"); showToast("تم نسخ النتيجة."); } catch { const { showToast } = await import("./dom.js"); showToast("تعذر النسخ. انسخ النص يدوياً."); } } }); } catch (error) { console.error(`Tool mount failed: ${tool.id}`, error); panel.innerHTML = `<p class="helper-text">حدث خطأ أثناء تشغيل الأداة. راجع وحدة الأداة في js/tools.</p>`; } }

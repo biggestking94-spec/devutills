@@ -1,0 +1,12 @@
+export const CATEGORIES = { text:"أدوات النصوص", encoding:"الترميز والتحويل", colors:"الألوان والتصميم", developer:"أدوات المطورين" };
+export const TOOLS = [
+{id:"word-counter",name:"عداد الكلمات",description:"احسب الكلمات والأحرف والأسطر في النص.",category:"text",icon:"Aa",featured:true},
+{id:"case-converter",name:"تحويل حالة الأحرف",description:"حوّل النص إلى uppercase أو lowercase.",category:"text",icon:"Aa",featured:true},
+{id:"remove-spaces",name:"تنظيف المسافات",description:"إزالة المسافات الزائدة وترتيب النص.",category:"text",icon:"↔",featured:true},
+{id:"base64",name:"Base64 Encoder / Decoder",description:"ترميز النص وفك ترميزه باستخدام Base64.",category:"encoding",icon:"64",featured:true},
+{id:"url-encoder",name:"URL Encoder",description:"ترميز النصوص لتناسب عناوين URL.",category:"encoding",icon:"％"},
+{id:"json-formatter",name:"JSON Formatter",description:"تنسيق JSON والتحقق من صحته.",category:"developer",icon:"{ }",featured:true},
+{id:"color-picker",name:"منتقي الألوان",description:"اختر لوناً واعرض قيم HEX وRGB.",category:"colors",icon:"◉",featured:true},
+{id:"text-reverser",name:"عكس النص",description:"اعكس ترتيب أحرف النص بسرعة.",category:"text",icon:"↶"},
+{id:"html-escape",name:"HTML Escape",description:"تحويل الرموز الخاصة إلى HTML entities.",category:"encoding",icon:"</>"},
+{id:"timestamp",name:"Unix Timestamp",description:"تحويل الوقت إلى Unix timestamp والعكس.",category:"developer",icon:"◷"}];

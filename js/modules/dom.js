@@ -1,0 +1,4 @@
+export const $ = (selector, root = document) => root.querySelector(selector);
+export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+export function showToast(message) { const toast = $("#toast"); if (!toast) return; toast.textContent = message; toast.classList.add("show"); window.clearTimeout(showToast.timer); showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2300); }
+export async function copyText(value) { try { await navigator.clipboard.writeText(value); showToast("تم نسخ النتيجة."); } catch { showToast("تعذر النسخ. انسخ النص يدوياً."); } }

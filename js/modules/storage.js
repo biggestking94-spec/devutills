@@ -1,0 +1,3 @@
+const THEME_KEY = "devutills_theme_v1";
+export function getTheme() { try { return localStorage.getItem(THEME_KEY) || "dark"; } catch { return "dark"; } }
+export function setTheme(theme) { const safeTheme = theme === "light" ? "light" : "dark"; document.documentElement.dataset.theme = safeTheme; try { localStorage.setItem(THEME_KEY, safeTheme); } catch { /* storage may be unavailable */ } return safeTheme; }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#101827">
+<meta name="description" content="Devutills — مجموعة أدوات عملية للمطورين."><title>Devutills | أدوات المطورين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/responsive.css">
+</head><body><div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#" aria-label="Devutills الرئيسية"><span class="brand-mark">&lt;/&gt;</span><span>Devutills<small>Developer toolkit</small></span></a>
+<div class="sidebar-label">القائمة الرئيسية</div><nav class="main-nav" aria-label="التنقل الرئيسي">
+<button class="nav-link active" data-view="home"><span>⌂</span> الرئيسية</button><button class="nav-link" data-view="all-tools"><span>▦</span> جميع الأدوات</button>
+<button class="nav-link" data-category="text"><span>T</span> أدوات النصوص</button><button class="nav-link" data-category="encoding"><span>⌘</span> الترميز والتحويل</button>
+<button class="nav-link" data-category="colors"><span>◉</span> الألوان والتصميم</button><button class="nav-link" data-category="developer"><span>{ }</span> أدوات المطورين</button></nav>
+<div class="sidebar-bottom"><div class="sidebar-note"><strong>مساحة المطور</strong><p>أدواتك اليومية في مكان واحد.</p></div><span class="version">DEVUTILLS · v1.0</span></div></aside>
+<main class="main-content"><header class="topbar"><button class="icon-button mobile-menu" id="menuToggle" aria-label="فتح القائمة">☰</button>
+<div class="breadcrumb"><span>Devutills</span><b>/</b><strong id="currentSection">الرئيسية</strong></div><div class="top-actions"><label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="ابحث عن أداة..." autocomplete="off"><kbd>⌕</kbd></label>
+<button class="icon-button" id="themeToggle" aria-label="تبديل المظهر" title="تبديل المظهر">◐</button></div></header>
+<section class="page-view" id="homeView"><div class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> WORK SMARTER, BUILD FASTER</span><h1>كل أدواتك البرمجية،<br><em>في مساحة واحدة.</em></h1>
+<p>مجموعة عملية من الأدوات التي تساعدك على الكتابة والتحويل والتنسيق وإنجاز مهام التطوير بسرعة.</p><button class="primary-button" data-view="all-tools">استكشف الأدوات <span>←</span></button></div>
+<div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="code-card"><div class="code-dots"><i></i><i></i><i></i></div><div><span class="code-muted">const</span> <span class="code-blue">developer</span> = {</div><div class="indent"><span class="code-green">create</span>: <span class="code-orange">true</span>,</div><div class="indent"><span class="code-green">build</span>: <span class="code-orange">"anything"</span></div><div>};</div><div class="code-cursor"></div></div><span class="floating-tag tag-one">{ }</span><span class="floating-tag tag-two">01 / DEV</span></div></div>
+<div class="section-heading"><div><span class="eyebrow">QUICK ACCESS</span><h2>ابدأ من هنا</h2></div><button class="text-button" data-view="all-tools">عرض كل الأدوات ←</button></div><div class="tool-grid" id="featuredTools"></div>
+<div class="section-heading categories-heading"><div><span class="eyebrow">WORKSPACE</span><h2>تصفح حسب التصنيف</h2></div></div><div class="category-grid">
+<button class="category-card" data-category="text"><span class="category-icon">T</span><strong>أدوات النصوص</strong><small>تنظيف النصوص ومعالجتها</small><b>←</b></button>
+<button class="category-card" data-category="encoding"><span class="category-icon">{ }</span><strong>الترميز والتحويل</strong><small>Base64 وتحويل الصيغ</small><b>←</b></button>
+<button class="category-card" data-category="colors"><span class="category-icon">◉</span><strong>الألوان والتصميم</strong><small>ألوان وتنسيقات الواجهات</small><b>←</b></button>
+<button class="category-card" data-category="developer"><span class="category-icon">⌘</span><strong>أدوات المطورين</strong><small>مساعدات يومية للمبرمج</small><b>←</b></button></div></section>
+<section class="page-view hidden" id="toolsView"><div class="page-intro"><span class="eyebrow">TOOL LIBRARY</span><h1 id="toolsTitle">جميع الأدوات</h1><p id="toolsDescription">اختر الأداة المناسبة لمهمتك وابدأ العمل مباشرة.</p></div>
+<div class="filter-row" id="filterRow"><button class="filter-chip active" data-filter="all">الكل</button><button class="filter-chip" data-filter="text">النصوص</button><button class="filter-chip" data-filter="encoding">الترميز</button><button class="filter-chip" data-filter="colors">الألوان</button><button class="filter-chip" data-filter="developer">المطورين</button></div>
+<div class="tool-grid" id="allTools"></div><div class="empty-state hidden" id="emptyState">لا توجد أدوات تطابق بحثك.</div></section>
+<section class="page-view hidden" id="toolView"><button class="back-link" id="backToTools">← العودة إلى الأدوات</button><div class="tool-workspace">
+<div class="tool-heading"><span class="tool-symbol" id="activeToolIcon"></span><div><span class="eyebrow" id="activeToolCategory"></span><h1 id="activeToolTitle"></h1><p id="activeToolDescription"></p></div></div><div class="tool-panel" id="toolPanel"></div></div></section>
+<footer class="footer"><span>© 2026 Devutills</span><span>Built for developers <b>✦</b></span></footer></main></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js"></script></body></html>

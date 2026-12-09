@@ -1,0 +1,15 @@
+import wordCounter from "./word-counter.js";
+import caseConverter from "./case-converter.js";
+import removeSpaces from "./remove-spaces.js";
+import base64 from "./base64.js";
+import urlEncoder from "./url-encoder.js";
+import jsonFormatter from "./json-formatter.js";
+import colorPicker from "./color-picker.js";
+import textReverser from "./text-reverser.js";
+import htmlEscape from "./html-escape.js";
+import timestamp from "./timestamp.js";
+export const TOOL_MODULES = {
+  "word-counter": wordCounter, "case-converter": caseConverter, "remove-spaces": removeSpaces,
+  "base64": base64, "url-encoder": urlEncoder, "json-formatter": jsonFormatter,
+  "color-picker": colorPicker, "text-reverser": textReverser, "html-escape": htmlEscape, "timestamp": timestamp
+};
