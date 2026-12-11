@@ -69,8 +69,7 @@ function showCodeStep(email) {
   byId("authCode").focus();
   startResendCountdown();
 }
-function renderUser(session) {
-  window.dispatchEvent(new CustomEvent("devutills:auth-state", { detail: { user: session?.user || null } }));
+function renderUser(session) {\n  window.dispatchEvent(new CustomEvent("devutills:auth-state", { detail: { user: session?.user || null } }));
   const button = byId("authOpen");
   if (session?.user) {
     button.textContent = "الخروج";
