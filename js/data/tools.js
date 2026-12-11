@@ -9,4 +9,5 @@ export const TOOLS = [
 {id:"color-picker",name:"منتقي الألوان",description:"اختر لوناً واعرض قيم HEX وRGB.",category:"colors",icon:"◉",featured:true},
 {id:"text-reverser",name:"عكس النص",description:"اعكس ترتيب أحرف النص بسرعة.",category:"text",icon:"↶"},
 {id:"html-escape",name:"HTML Escape",description:"تحويل الرموز الخاصة إلى HTML entities.",category:"encoding",icon:"</>"},
-{id:"timestamp",name:"Unix Timestamp",description:"تحويل الوقت إلى Unix timestamp والعكس.",category:"developer",icon:"◷"}];
+{id:"timestamp",name:"Unix Timestamp",description:"تحويل الوقت إلى Unix timestamp والعكس.",category:"developer",icon:"◷"},
+{id:"online-code-compiler",name:"Online Code Compiler",description:"اكتب وشغّل الأكواد البرمجية في عدة لغات واعرض المخرجات والأخطاء.",category:"developer",icon:"</>",featured:true}];
