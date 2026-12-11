@@ -41,6 +41,7 @@ function hideModal() {
 function startResendCountdown() {
   stopResendTimer();
   const button = byId("authResend");
+  button.innerHTML = 'Resend code in <span id="authCountdown">60</span>s';
   const counter = byId("authCountdown");
   button.disabled = true;
   resendSeconds = 60;
