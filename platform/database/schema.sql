@@ -29,11 +29,11 @@ create table if not exists public.plans (
 insert into public.plans (id, name, description, price_minor, currency, billing_interval, is_active, features)
 values
   ('free', 'Free', 'Core developer tools', 0, 'USD', null, true,
-   '["Core tools", "Personal workspace"]'::jsonb),
+   '{"limits":{"projects":5,"code_execution_monthly":50,"team_members":1},"features":{"core_tools":true,"pro_tools":false,"team_workspace":false}}'::jsonb),
   ('pro', 'Pro', 'Advanced tools for individual developers', null, 'USD', 'month', false,
-   '["All Free features", "Pro tools", "Higher usage limits"]'::jsonb),
+   '{"limits":{"projects":100,"code_execution_monthly":3000,"team_members":1},"features":{"core_tools":true,"pro_tools":true,"team_workspace":false}}'::jsonb),
   ('business', 'Business', 'Team and business workspace', null, 'USD', 'month', false,
-   '["All Pro features", "Team workspace", "Member management", "Shared projects"]'::jsonb)
+   '{"limits":{"projects":-1,"code_execution_monthly":10000,"team_members":5},"features":{"core_tools":true,"pro_tools":true,"team_workspace":true}}'::jsonb)
 on conflict (id) do nothing;
 
 create table if not exists public.subscriptions (
