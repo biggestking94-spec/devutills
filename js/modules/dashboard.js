@@ -2,6 +2,7 @@ import { supabase } from "./supabase.js";
 import { $, showToast } from "./dom.js";
 
 let currentUser = null;
+let loadedProjects = [];
 const byId = (id) => document.getElementById(id);
 const safe = (value = "") => String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
 const dateLabel = (value) => value ? new Date(value).toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" }) : "—";
@@ -39,7 +40,7 @@ async function loadDashboard() {
 
   const [profileResult, projectsResult, subscriptionResult, plansResult, usageResult] = await Promise.all([
     supabase.from("profiles").select("display_name, preferred_locale").eq("id", user.id).maybeSingle(),
-    supabase.from("projects").select("id, name, description, created_at, updated_at").eq("user_id", user.id).order("updated_at", { ascending:false }),
+    supabase.from("projects").select("id, name, description, content, created_at, updated_at").eq("user_id", user.id).order("updated_at", { ascending:false }),
     supabase.from("subscriptions").select("status, plan_id, current_period_end").eq("user_id", user.id).order("created_at", { ascending:false }).limit(1).maybeSingle(),
     supabase.from("plans").select("id, name, description").eq("is_active", true),
     supabase.from("usage_events").select("id", { count:"exact", head:true }).eq("user_id", user.id)
@@ -76,6 +77,7 @@ async function loadDashboard() {
 }
 
 function renderProjects(projects) {
+  loadedProjects = projects;
   const list = byId("projectList");
   if (!projects.length) {
     list.innerHTML = '<div class="projects-empty"><strong>لا توجد مشاريع بعد</strong><p>أضف مشروعك الأول ليظهر هنا.</p></div>';
@@ -84,9 +86,10 @@ function renderProjects(projects) {
   list.innerHTML = projects.map(project => `
     <article class="project-item" data-project-id="${safe(project.id)}">
       <div class="project-item-main"><strong>${safe(project.name)}</strong><p>${safe(project.description || "لا يوجد وصف لهذا المشروع.")}</p><small>أُنشئ في ${safe(dateLabel(project.created_at))}</small></div>
-      <button type="button" class="project-delete" data-delete-project="${safe(project.id)}" aria-label="حذف المشروع">حذف</button>
+      <div class="project-item-actions">${project.content?.toolId ? `<button type="button" class="project-open" data-open-project="${safe(project.id)}">فتح</button>` : ""}<button type="button" class="project-delete" data-delete-project="${safe(project.id)}" aria-label="حذف المشروع">حذف</button></div>
     </article>`).join("");
   list.querySelectorAll("[data-delete-project]").forEach(button => button.addEventListener("click", () => deleteProject(button.dataset.deleteProject)));
+  list.querySelectorAll("[data-open-project]").forEach(button => button.addEventListener("click", () => { const project = loadedProjects.find(item => item.id === button.dataset.openProject); if (project) window.dispatchEvent(new CustomEvent("devutills:open-project", { detail: { project } })); }));
 }
 
 async function saveProfile(event) {
@@ -129,6 +132,24 @@ async function deleteProject(id) {
     setFeedback("projectFeedback", "تم حذف المشروع.");
     await loadDashboard();
   }
+}
+
+export async function saveToolProject(tool, root) {
+  const feedback = byId("toolProjectFeedback");
+  const name = byId("toolProjectName")?.value.trim();
+  if (!currentUser) { setFeedback("toolProjectFeedback", "سجّل الدخول أولاً لحفظ المشروع.", true); byId("authOpen")?.click(); return; }
+  if (!tool || !root || !name) { setFeedback("toolProjectFeedback", "أدخل اسم المشروع أولاً.", true); byId("toolProjectName")?.focus(); return; }
+  const fields = {};
+  root.querySelectorAll("input[id], textarea[id], select[id]").forEach(node => {
+    if (node.type === "password" || node.type === "file") return;
+    fields[node.id] = { value: node.value, checked: node.type === "checkbox" || node.type === "radio" ? node.checked : undefined };
+  });
+  const button = byId("saveToolProject");
+  button.disabled = true;
+  const { error } = await supabase.from("projects").insert({ user_id: currentUser.id, name, description: "مشروع محفوظ من أداة " + tool.name, content: { version: 1, toolId: tool.id, toolName: tool.name, fields } });
+  button.disabled = false;
+  if (error) setFeedback("toolProjectFeedback", "تعذر حفظ المشروع: " + error.message, true);
+  else { setFeedback("toolProjectFeedback", "تم حفظ الأداة وبياناتها في مشاريعك."); showToast("تم حفظ المشروع بنجاح."); }
 }
 
 export function openDashboard() {
