@@ -58,21 +58,43 @@ async function loadDashboard() {
 
   const plans = plansResult.data || [];
   const subscription = subscriptionResult.data;
+  let entitlements = null;
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.access_token) {
+      const response = await fetch("/api/account/entitlements", {
+        headers: { Authorization: "Bearer " + session.access_token }
+      });
+      if (response.ok) entitlements = await response.json();
+    }
+  } catch (error) {
+    console.warn("Unable to load server entitlements:", error);
+  }
+
   const selectedPlanId = subscription?.plan_id || "free";
-  const plan = plans.find(item => item.id === selectedPlanId) || { id:"free", name:"Free", description:"الوصول الأساسي إلى الأدوات." };
-  const activeSubscription = subscription && ["active", "trialing"].includes(subscription.status);
+  const plan = entitlements?.plan || plans.find(item => item.id === selectedPlanId) || { id:"free", name:"Free", description:"الوصول الأساسي إلى الأدوات." };
+  const activeSubscription = plan.id !== "free";
+  const projectUsage = entitlements?.usage?.projects;
+  const codeUsage = entitlements?.usage?.code_execution;
   byId("statProjects").textContent = String(projects.length);
   byId("statPlan").textContent = plan.name;
   byId("statSubscription").textContent = activeSubscription ? "نشط" : "مجاني";
-  byId("statUsage").textContent = usageResult.count == null ? "—" : String(usageResult.count);
+  byId("statUsage").textContent = codeUsage ? String(codeUsage.used) : usageResult.count == null ? "—" : String(usageResult.count);
   byId("dashboardPlanBadge").textContent = plan.name + " plan";
   byId("planName").textContent = plan.name;
   byId("planDescription").textContent = plan.description || "الخطة الحالية لحسابك.";
   byId("subscriptionDetail").textContent = activeSubscription
-    ? "الحالة: " + subscription.status + (subscription.current_period_end ? " · تنتهي في " + dateLabel(subscription.current_period_end) : "")
+    ? "اشتراك مدفوع نشط."
     : "لا يوجد اشتراك مدفوع نشط.";
-  if (subscriptionResult.error || plansResult.error || usageResult.error) {
-    setFeedback("projectFeedback", "تم تحميل البيانات الأساسية، لكن تعذر جلب بعض معلومات الاشتراك أو الاستخدام.", true);
+  const usageNode = byId("planUsage");
+  if (usageNode && projectUsage && codeUsage) {
+    const projectLimit = projectUsage.limit < 0 ? "غير محدود" : projectUsage.limit;
+    usageNode.innerHTML = "<span>المشاريع: " + projectUsage.used + " / " + projectLimit + "</span><span>تشغيل الأكواد هذا الشهر: " + codeUsage.used + " / " + codeUsage.limit + "</span>";
+  } else if (usageNode) {
+    usageNode.textContent = "تعذر تحميل حدود الخطة. تحقق من إعداد متغيرات Vercel وتشغيل ترحيل قاعدة البيانات.";
+  }
+  if (subscriptionResult.error || plansResult.error || usageResult.error || !entitlements) {
+    setFeedback("projectFeedback", "تم تحميل البيانات الأساسية. قد لا تظهر حدود الخطة حتى تكتمل إعدادات API على Vercel.", true);
   }
 }
 
@@ -116,7 +138,8 @@ async function createProject(event) {
   const { error } = await supabase.from("projects").insert({ user_id:currentUser.id, name, description, content:{} });
   button.disabled = false;
   if (error) {
-    setFeedback("projectFeedback", "تعذر إضافة المشروع: " + error.message, true);
+    const message = error.message?.includes("PROJECT_LIMIT_REACHED") ? "وصلت إلى الحد الأقصى للمشاريع في خطتك. احذف مشروعاً أو رقِّ خطتك لاحقاً." : "تعذر إضافة المشروع: " + error.message;
+    setFeedback("projectFeedback", message, true);
     return;
   }
   byId("projectForm").reset();
@@ -151,7 +174,7 @@ export async function saveToolProject(tool, root) {
   button.disabled = true;
   const { error } = await supabase.from("projects").insert({ user_id: currentUser.id, name, description: "مشروع محفوظ من أداة " + tool.name, content: { version: 2, toolId: tool.id, toolName: tool.name, fields } });
   button.disabled = false;
-  if (error) setFeedback("toolProjectFeedback", "تعذر حفظ المشروع: " + error.message, true);
+  if (error) setFeedback("toolProjectFeedback", error.message?.includes("PROJECT_LIMIT_REACHED") ? "وصلت إلى الحد الأقصى للمشاريع في خطتك. احذف مشروعاً أو رقِّ خطتك لاحقاً." : "تعذر حفظ المشروع: " + error.message, true);
   else { setFeedback("toolProjectFeedback", `تم حفظ المشروع مع ${fieldCount} حقل.`); showToast("تم حفظ المشروع وبيانات الأداة بنجاح."); }
 }
 
