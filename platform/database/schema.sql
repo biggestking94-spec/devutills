@@ -32,8 +32,8 @@ values
    '["Core tools", "Personal workspace"]'::jsonb),
   ('pro', 'Pro', 'Advanced tools for individual developers', null, 'USD', 'month', false,
    '["All Free features", "Pro tools", "Higher usage limits"]'::jsonb),
-  ('premium', 'Premium', 'Expanded features for power users', null, 'USD', 'month', false,
-   '["All Pro features", "Expanded usage", "Advanced workflows"]'::jsonb)
+  ('business', 'Business', 'Team and business workspace', null, 'USD', 'month', false,
+   '["All Pro features", "Team workspace", "Member management", "Shared projects"]'::jsonb)
 on conflict (id) do nothing;
 
 create table if not exists public.subscriptions (
