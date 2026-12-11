@@ -1,0 +1,149 @@
+import { supabase } from "./supabase.js";
+import { $, showToast } from "./dom.js";
+
+let currentUser = null;
+const byId = (id) => document.getElementById(id);
+const safe = (value = "") => String(value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+const dateLabel = (value) => value ? new Date(value).toLocaleDateString(undefined, { year:"numeric", month:"short", day:"numeric" }) : "—";
+
+function setFeedback(id, text, error = false) {
+  const node = byId(id);
+  if (!node) return;
+  node.textContent = text;
+  node.dataset.state = error ? "error" : "success";
+}
+
+function setDashboardAccess(user) {
+  const nav = byId("dashboardNav");
+  if (nav) nav.hidden = !user;
+  currentUser = user || null;
+  if (!user && !byId("dashboardView").classList.contains("hidden")) {
+    byId("accountEmail").textContent = "انتهت الجلسة. سجّل الدخول لعرض بياناتك.";
+    byId("projectList").innerHTML = '<p class="dashboard-muted">يجب تسجيل الدخول لعرض المشاريع.</p>';
+  }
+}
+
+async function loadDashboard() {
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) {
+    setDashboardAccess(null);
+    showToast("سجّل الدخول أولاً للوصول إلى لوحة المستخدم.");
+    byId("authOpen").click();
+    return;
+  }
+  setDashboardAccess(user);
+  byId("accountEmail").textContent = user.email || "—";
+  byId("profileName").value = "";
+  byId("profileLocale").value = "ar";
+  byId("projectList").innerHTML = '<p class="dashboard-muted">جارٍ تحميل المشاريع...</p>';
+
+  const [profileResult, projectsResult, subscriptionResult, plansResult, usageResult] = await Promise.all([
+    supabase.from("profiles").select("display_name, preferred_locale").eq("id", user.id).maybeSingle(),
+    supabase.from("projects").select("id, name, description, created_at, updated_at").eq("user_id", user.id).order("updated_at", { ascending:false }),
+    supabase.from("subscriptions").select("status, plan_id, current_period_end").eq("user_id", user.id).order("created_at", { ascending:false }).limit(1).maybeSingle(),
+    supabase.from("plans").select("id, name, description").eq("is_active", true),
+    supabase.from("usage_events").select("id", { count:"exact", head:true }).eq("user_id", user.id)
+  ]);
+
+  if (profileResult.error) setFeedback("profileFeedback", "تعذر تحميل الملف الشخصي: " + profileResult.error.message, true);
+  const profile = profileResult.data || {};
+  byId("profileName").value = profile.display_name || user.user_metadata?.name || "";
+  byId("profileLocale").value = profile.preferred_locale || "ar";
+
+  const projects = projectsResult.data || [];
+  if (projectsResult.error) {
+    byId("projectList").innerHTML = '<p class="dashboard-error">تعذر تحميل المشاريع. تحقق من اتصال قاعدة البيانات.</p>';
+  } else renderProjects(projects);
+
+  const plans = plansResult.data || [];
+  const subscription = subscriptionResult.data;
+  const selectedPlanId = subscription?.plan_id || "free";
+  const plan = plans.find(item => item.id === selectedPlanId) || { id:"free", name:"Free", description:"الوصول الأساسي إلى الأدوات." };
+  const activeSubscription = subscription && ["active", "trialing"].includes(subscription.status);
+  byId("statProjects").textContent = String(projects.length);
+  byId("statPlan").textContent = plan.name;
+  byId("statSubscription").textContent = activeSubscription ? "نشط" : "مجاني";
+  byId("statUsage").textContent = usageResult.count == null ? "—" : String(usageResult.count);
+  byId("dashboardPlanBadge").textContent = plan.name + " plan";
+  byId("planName").textContent = plan.name;
+  byId("planDescription").textContent = plan.description || "الخطة الحالية لحسابك.";
+  byId("subscriptionDetail").textContent = activeSubscription
+    ? "الحالة: " + subscription.status + (subscription.current_period_end ? " · تنتهي في " + dateLabel(subscription.current_period_end) : "")
+    : "لا يوجد اشتراك مدفوع نشط.";
+  if (subscriptionResult.error || plansResult.error || usageResult.error) {
+    setFeedback("projectFeedback", "تم تحميل البيانات الأساسية، لكن تعذر جلب بعض معلومات الاشتراك أو الاستخدام.", true);
+  }
+}
+
+function renderProjects(projects) {
+  const list = byId("projectList");
+  if (!projects.length) {
+    list.innerHTML = '<div class="projects-empty"><strong>لا توجد مشاريع بعد</strong><p>أضف مشروعك الأول ليظهر هنا.</p></div>';
+    return;
+  }
+  list.innerHTML = projects.map(project => `
+    <article class="project-item" data-project-id="${safe(project.id)}">
+      <div class="project-item-main"><strong>${safe(project.name)}</strong><p>${safe(project.description || "لا يوجد وصف لهذا المشروع.")}</p><small>أُنشئ في ${safe(dateLabel(project.created_at))}</small></div>
+      <button type="button" class="project-delete" data-delete-project="${safe(project.id)}" aria-label="حذف المشروع">حذف</button>
+    </article>`).join("");
+  list.querySelectorAll("[data-delete-project]").forEach(button => button.addEventListener("click", () => deleteProject(button.dataset.deleteProject)));
+}
+
+async function saveProfile(event) {
+  event.preventDefault();
+  if (!currentUser) return;
+  const button = byId("saveProfile");
+  button.disabled = true;
+  const display_name = byId("profileName").value.trim();
+  const preferred_locale = byId("profileLocale").value;
+  const { error } = await supabase.from("profiles").update({ display_name, preferred_locale }).eq("id", currentUser.id);
+  button.disabled = false;
+  if (error) setFeedback("profileFeedback", "تعذر حفظ الملف: " + error.message, true);
+  else setFeedback("profileFeedback", "تم حفظ الملف الشخصي.");
+}
+
+async function createProject(event) {
+  event.preventDefault();
+  if (!currentUser) return;
+  const name = byId("projectName").value.trim();
+  const description = byId("projectDescription").value.trim();
+  if (!name) return;
+  const button = byId("createProject");
+  button.disabled = true;
+  const { error } = await supabase.from("projects").insert({ user_id:currentUser.id, name, description, content:{} });
+  button.disabled = false;
+  if (error) {
+    setFeedback("projectFeedback", "تعذر إضافة المشروع: " + error.message, true);
+    return;
+  }
+  byId("projectForm").reset();
+  setFeedback("projectFeedback", "تمت إضافة المشروع.");
+  await loadDashboard();
+}
+
+async function deleteProject(id) {
+  if (!currentUser || !id || !window.confirm("هل تريد حذف هذا المشروع؟")) return;
+  const { error } = await supabase.from("projects").delete().eq("id", id).eq("user_id", currentUser.id);
+  if (error) setFeedback("projectFeedback", "تعذر حذف المشروع: " + error.message, true);
+  else {
+    setFeedback("projectFeedback", "تم حذف المشروع.");
+    await loadDashboard();
+  }
+}
+
+export function openDashboard() {
+  byId("currentSection").textContent = "لوحة المستخدم";
+  document.querySelectorAll(".page-view").forEach(view => view.classList.toggle("hidden", view.id !== "dashboardView"));
+  document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.view === "dashboard"));
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo({ top:0, behavior:"smooth" });
+  loadDashboard();
+}
+
+export function initDashboard() {
+  byId("profileForm").addEventListener("submit", saveProfile);
+  byId("projectForm").addEventListener("submit", createProject);
+  byId("dashboardRefresh").addEventListener("click", loadDashboard);
+  window.addEventListener("devutills:auth-state", event => setDashboardAccess(event.detail?.user || null));
+  supabase.auth.getSession().then(({ data }) => setDashboardAccess(data.session?.user || null));
+}
