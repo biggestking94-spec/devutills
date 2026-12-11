@@ -5,7 +5,7 @@ import { showView, setActiveNavigation, closeSidebar } from "./modules/navigatio
 import { bindSearch, filterTools } from "./modules/search.js";
 import { renderTool, categoryName } from "./modules/tools.js";
 import { initAuth } from "./modules/auth.js";
-import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboard.js";
+import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboard.js?v=1.2.0";
 let activeCategory = "all", searchQuery = "", activeTool = null;
 function toolCard(tool) { return `<button class="tool-card" data-tool-id="${tool.id}"><div class="tool-card-top"><span class="tool-icon">${tool.icon}</span><span class="tool-tag">${categoryName(tool.category)}</span></div><strong>${tool.name}</strong><p>${tool.description}</p></button>`; }
 function renderCards(container, tools) { container.innerHTML = tools.map(toolCard).join(""); container.querySelectorAll("[data-tool-id]").forEach(card => card.addEventListener("click", () => openTool(card.dataset.toolId))); }
