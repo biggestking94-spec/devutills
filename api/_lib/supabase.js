@@ -20,7 +20,7 @@ function config(res) {
 
 async function authenticate(req, res) {
   const header = req.headers.authorization || "";
-  const token = header.match(/^Bearer\\s+(.+)$/i)?.[1];
+  const token = header.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) {
     send(res, 401, { error: "AUTH_REQUIRED", message: "Sign in is required." });
     return null;
@@ -28,10 +28,10 @@ async function authenticate(req, res) {
 
   // The user's access token identifies the signed-in user.
   // The publishable key identifies this application to Supabase.
-  const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+  const response = await fetch(\`${SUPABASE_URL}/auth/v1/user\`, {
     headers: {
       apikey: SUPABASE_PUBLISHABLE_KEY,
-      Authorization: `Bearer ${token}`
+      Authorization: \`Bearer \${token}\`
     }
   });
   if (!response.ok) {
@@ -48,7 +48,7 @@ async function authenticate(req, res) {
 }
 
 async function rpc(name, body) {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+  const response = await fetch(\`${SUPABASE_URL}/rest/v1/rpc/\${name}\`, {
     method: "POST",
     headers: {
       // Secret API keys are opaque keys, not JWTs.
