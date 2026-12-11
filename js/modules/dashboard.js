@@ -17,9 +17,19 @@ function setDashboardAccess(user) {
   const nav = byId("dashboardNav");
   if (nav) nav.hidden = !user;
   currentUser = user || null;
-  if (!user && !byId("dashboardView").classList.contains("hidden")) {
-    byId("accountEmail").textContent = "انتهت الجلسة. سجّل الدخول لعرض بياناتك.";
+  if (!user) {
+    byId("accountEmail").textContent = "لا يوجد مستخدم مسجل الدخول.";
+    byId("profileName").value = "";
+    byId("profileLocale").value = "ar";
     byId("projectList").innerHTML = '<p class="dashboard-muted">يجب تسجيل الدخول لعرض المشاريع.</p>';
+    byId("statProjects").textContent = "—";
+    byId("statPlan").textContent = "—";
+    byId("statSubscription").textContent = "—";
+    byId("statUsage").textContent = "—";
+    byId("dashboardPlanBadge").textContent = "—";
+    byId("planName").textContent = "—";
+    byId("planDescription").textContent = "سجّل الدخول لعرض خطتك.";
+    byId("subscriptionDetail").textContent = "—";
   }
 }
 
