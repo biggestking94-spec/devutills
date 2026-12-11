@@ -1,9 +1,9 @@
-import { TOOLS, CATEGORIES } from "./data/tools.js";
+import { TOOLS, CATEGORIES } from "./data/tools.js?v=1.3.0";
 import { $, $$, showToast } from "./modules/dom.js";
 import { getTheme, setTheme } from "./modules/storage.js";
 import { showView, setActiveNavigation, closeSidebar } from "./modules/navigation.js";
 import { bindSearch, filterTools } from "./modules/search.js";
-import { renderTool, categoryName } from "./modules/tools.js";
+import { renderTool, categoryName } from "./modules/tools.js?v=1.3.0";
 import { initAuth } from "./modules/auth.js";
 import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboard.js?v=1.2.0";
 let activeCategory = "all", searchQuery = "", activeTool = null;
