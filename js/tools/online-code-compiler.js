@@ -31,7 +31,7 @@ const STARTERS = {
   swift: 'print("Hello, Devutills!")',
   typescript: 'const message: string = "Hello, Devutills!";\nconsole.log(message);',
   kotlin: 'fun main() {\n    println("Hello, Devutills!")\n}',
-  sql: 'CREATE TABLE demo (id INTEGER, name TEXT);\nINSERT INTO demo VALUES (1, \'Devutills\');\nSELECT * FROM demo;'
+  sql: "CREATE TABLE demo (id INTEGER, name TEXT);\nINSERT INTO demo VALUES (1, 'Devutills');\nSELECT * FROM demo;"
 };
 
 export default {
@@ -119,7 +119,7 @@ export default {
         }
         const execution = result.execution || {};
         const hasError = execution.status !== "success" || Number(execution.exit_code) !== 0;
-        output.textContent = [execution.output, execution.error ? "stderr:\\n" + execution.error : ""].filter(Boolean).join("\\n") || (hasError ? "انتهى التنفيذ مع خطأ دون مخرجات." : "تم التنفيذ بنجاح دون مخرجات.");
+        output.textContent = [execution.output, execution.error ? "stderr:\n" + execution.error : ""].filter(Boolean).join("\n") || (hasError ? "انتهى التنفيذ مع خطأ دون مخرجات." : "تم التنفيذ بنجاح دون مخرجات.");
         status.textContent = hasError ? "انتهى التنفيذ مع خطأ" : "اكتمل التنفيذ بنجاح";
         metrics.textContent = [
           execution.time ? "وقت التنفيذ: " + execution.time + "s" : "",
