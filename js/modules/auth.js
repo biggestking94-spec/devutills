@@ -1,5 +1,8 @@
 import { supabase } from "./supabase.js";
 const byId = (id) => document.getElementById(id);
+let pendingEmail = "";
+let resendTimer = null;
+let resendSeconds = 0;
 
 function message(text, isError = false) {
   const node = byId("authMessage");
@@ -9,11 +12,61 @@ function message(text, isError = false) {
 }
 function showModal() {
   byId("authModal").hidden = false;
-  byId("authEmail").focus();
+  if (pendingEmail) byId("authCode").focus();
+  else byId("authEmail").focus();
+}
+function stopResendTimer() {
+  if (resendTimer) window.clearInterval(resendTimer);
+  resendTimer = null;
+  resendSeconds = 0;
+}
+function resetAuthFlow() {
+  stopResendTimer();
+  pendingEmail = "";
+  byId("authForm").reset();
+  byId("authEmailField").hidden = false;
+  byId("authCodeField").hidden = true;
+  byId("authCodeHint").hidden = true;
+  byId("authSecondary").hidden = true;
+  byId("authTitle").textContent = "Sign in to Devutills";
+  byId("authSubtitle").textContent = "Enter your email to receive a one-time sign-in code.";
+  byId("authSubmit").innerHTML = 'Continue with email <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  byId("authEmail").disabled = false;
+  message("");
 }
 function hideModal() {
   byId("authModal").hidden = true;
-  message("");
+  resetAuthFlow();
+}
+function startResendCountdown() {
+  stopResendTimer();
+  const button = byId("authResend");
+  const counter = byId("authCountdown");
+  button.disabled = true;
+  resendSeconds = 60;
+  counter.textContent = String(resendSeconds);
+  resendTimer = window.setInterval(() => {
+    resendSeconds -= 1;
+    counter.textContent = String(resendSeconds);
+    if (resendSeconds <= 0) {
+      stopResendTimer();
+      button.disabled = false;
+      button.textContent = "Resend code";
+    }
+  }, 1000);
+}
+function showCodeStep(email) {
+  pendingEmail = email;
+  byId("authEmailField").hidden = true;
+  byId("authCodeField").hidden = false;
+  byId("authCodeHint").hidden = false;
+  byId("authSecondary").hidden = false;
+  byId("authTitle").textContent = "Check your email";
+  byId("authSubtitle").textContent = "We sent a one-time code to " + email;
+  byId("authSubmit").innerHTML = 'Verify code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  byId("authCode").value = "";
+  byId("authCode").focus();
+  startResendCountdown();
 }
 function renderUser(session) {
   const button = byId("authOpen");
@@ -27,33 +80,60 @@ function renderUser(session) {
     button.dataset.signedIn = "false";
   }
 }
-async function submitAuth(event) {
-  event.preventDefault();
-  const email = byId("authEmail").value.trim();
-  const password = byId("authPassword").value;
-  if (!email || !password) return message("Enter your email and password.", true);
-  if (password.length < 8) return message("Password must contain at least 8 characters.", true);
+async function sendCode(email, isResend = false) {
   const submit = byId("authSubmit");
   submit.disabled = true;
-  message("Connecting securely...");
+  message(isResend ? "Sending a new code..." : "Sending your sign-in code...");
   try {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: true }
+    });
     if (error) throw error;
-    renderUser(data.session);
-    message("You are now signed in.");
+    if (!isResend) showCodeStep(email);
+    message("A verification code has been sent. Check your inbox and spam folder.");
+    if (isResend) startResendCountdown();
   } catch (error) {
-    message(error.message || "Unable to complete the request. Please try again.", true);
+    message(error.message || "Unable to send the code. Please try again.", true);
   } finally {
     submit.disabled = false;
   }
 }
-async function signInWithProvider(provider) {
-  message("Redirecting to " + provider + "...");
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider,
-    options: { redirectTo: window.location.origin + window.location.pathname }
-  });
-  if (error) message(error.message || "Social sign-in is not configured yet.", true);
+async function submitAuth(event) {
+  event.preventDefault();
+  if (!pendingEmail) {
+    const email = byId("authEmail").value.trim();
+    if (!email || !byId("authEmail").checkValidity()) {
+      byId("authEmail").reportValidity();
+      return;
+    }
+    await sendCode(email);
+    return;
+  }
+  const token = byId("authCode").value.trim();
+  if (!/^\d{6}$/.test(token)) {
+    message("Enter the six-digit code from your email.", true);
+    return;
+  }
+  const submit = byId("authSubmit");
+  submit.disabled = true;
+  message("Verifying your code...");
+  try {
+    const { data, error } = await supabase.auth.verifyOtp({
+      email: pendingEmail,
+      token,
+      type: "email"
+    });
+    if (error) throw error;
+    stopResendTimer();
+    renderUser(data.session);
+    message("Your email is verified. You are now signed in.");
+    window.setTimeout(hideModal, 900);
+  } catch (error) {
+    message(error.message || "The code is invalid or expired. Request a new code.", true);
+  } finally {
+    submit.disabled = false;
+  }
 }
 export function initAuth() {
   byId("authOpen").addEventListener("click", async () => {
@@ -62,6 +142,7 @@ export function initAuth() {
       if (error) message(error.message, true);
       else { renderUser(null); showToastSafe("تم تسجيل الخروج."); }
     } else {
+      resetAuthFlow();
       showModal();
     }
   });
@@ -70,17 +151,19 @@ export function initAuth() {
     if (event.target === byId("authModal")) hideModal();
   });
   byId("authForm").addEventListener("submit", submitAuth);
-  document.querySelectorAll("[data-provider]").forEach((button) => {
-    button.addEventListener("click", () => signInWithProvider(button.dataset.provider));
+  byId("authResend").addEventListener("click", async () => {
+    if (!pendingEmail || resendSeconds > 0) return;
+    await sendCode(pendingEmail, true);
   });
-  byId("passwordToggle").addEventListener("click", () => {
-    const input = byId("authPassword");
-    const visible = input.type === "password";
-    input.type = visible ? "text" : "password";
-    byId("passwordToggle").setAttribute("aria-label", visible ? "Hide password" : "Show password");
-    byId("passwordToggle").innerHTML = visible
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.1 0 9.5 7 9.5 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.8 7.8 2.5 12 2.5 12s3.4 7 9.5 7c1 0 1.9-.2 2.7-.5"/></svg>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>';
+  byId("authChangeEmail").addEventListener("click", () => {
+    resetAuthFlow();
+    byId("authEmail").focus();
+  });
+  byId("authCode").addEventListener("input", () => {
+    byId("authCode").value = byId("authCode").value.replace(/\D/g, "").slice(0, 6);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !byId("authModal").hidden) hideModal();
   });
   supabase.auth.onAuthStateChange((_event, session) => renderUser(session));
   supabase.auth.getSession().then(({ data }) => renderUser(data.session));
