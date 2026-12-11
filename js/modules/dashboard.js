@@ -140,16 +140,19 @@ export async function saveToolProject(tool, root) {
   if (!currentUser) { setFeedback("toolProjectFeedback", "سجّل الدخول أولاً لحفظ المشروع.", true); byId("authOpen")?.click(); return; }
   if (!tool || !root || !name) { setFeedback("toolProjectFeedback", "أدخل اسم المشروع أولاً.", true); byId("toolProjectName")?.focus(); return; }
   const fields = {};
-  root.querySelectorAll("input[id], textarea[id], select[id]").forEach(node => {
-    if (node.type === "password" || node.type === "file") return;
-    fields[node.id] = { value: node.value, checked: node.type === "checkbox" || node.type === "radio" ? node.checked : undefined };
+  root.querySelectorAll("input, textarea, select").forEach((node, index) => {
+    if (node.type === "password" || node.type === "file" || node.type === "button" || node.type === "submit") return;
+    const key = node.id || node.name || `field-${index}`;
+    fields[key] = { value: "value" in node ? node.value : "", checked: node.type === "checkbox" || node.type === "radio" ? node.checked : null, type: node.type || node.tagName.toLowerCase() };
   });
+  const fieldCount = Object.keys(fields).length;
+  if (!fieldCount) { setFeedback("toolProjectFeedback", "لم يتم العثور على حقول لحفظها في هذه الأداة.", true); return; }
   const button = byId("saveToolProject");
   button.disabled = true;
-  const { error } = await supabase.from("projects").insert({ user_id: currentUser.id, name, description: "مشروع محفوظ من أداة " + tool.name, content: { version: 1, toolId: tool.id, toolName: tool.name, fields } });
+  const { error } = await supabase.from("projects").insert({ user_id: currentUser.id, name, description: "مشروع محفوظ من أداة " + tool.name, content: { version: 2, toolId: tool.id, toolName: tool.name, fields } });
   button.disabled = false;
   if (error) setFeedback("toolProjectFeedback", "تعذر حفظ المشروع: " + error.message, true);
-  else { setFeedback("toolProjectFeedback", "تم حفظ الأداة وبياناتها في مشاريعك."); showToast("تم حفظ المشروع بنجاح."); }
+  else { setFeedback("toolProjectFeedback", `تم حفظ المشروع مع ${fieldCount} حقل.`); showToast("تم حفظ المشروع وبيانات الأداة بنجاح."); }
 }
 
 export function openDashboard() {
