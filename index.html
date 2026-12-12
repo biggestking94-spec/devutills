@@ -60,7 +60,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css?v=1.4.3"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0"><link rel="stylesheet" href="./css/onboarding.css?v=1.0.0">
+<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css?v=1.5.0"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0"><link rel="stylesheet" href="./css/onboarding.css?v=1.0.0">
 </head><body><div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#" aria-label="Devutills الرئيسية"><span class="brand-mark">&lt;/&gt;</span><span>Devutills<small>Developer toolkit</small></span></a>
 <div class="sidebar-label">القائمة الرئيسية</div><nav class="main-nav" aria-label="التنقل الرئيسي">
 <button class="nav-link active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></span> الرئيسية</button><button class="nav-link" data-view="all-tools"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span> جميع الأدوات</button>
@@ -92,7 +92,7 @@
   </div>
 </div></section>
 <section class="page-view hidden" id="toolsView"><div class="page-intro"><span class="eyebrow">TOOL LIBRARY</span><h1 id="toolsTitle">جميع الأدوات</h1><p id="toolsDescription">اختر الأداة المناسبة لمهمتك وابدأ العمل مباشرة.</p></div>
-<div class="filter-row" id="filterRow"><button class="filter-chip active" data-filter="all">الكل</button><button class="filter-chip" data-filter="text">النصوص</button><button class="filter-chip" data-filter="encoding">الترميز</button><button class="filter-chip" data-filter="colors">الألوان</button><button class="filter-chip" data-filter="developer">المطورين</button></div>
+<div class="filter-row" id="filterRow"><button class="filter-chip active" data-filter="all">الكل</button><button class="filter-chip" data-filter="text">النصوص</button><button class="filter-chip" data-filter="encoding">الترميز</button><button class="filter-chip" data-filter="colors">الألوان</button><button class="filter-chip" data-filter="developer">المطورين</button><button class="filter-chip" data-filter="design">التصميم والوسائط</button><button class="filter-chip" data-filter="business">الأعمال</button></div>
 <div class="tool-grid" id="allTools"></div><div class="empty-state hidden" id="emptyState">لا توجد أدوات تطابق بحثك.</div></section>
 <section class="page-view hidden" id="toolView"><button class="back-link" id="backToTools">← العودة إلى الأدوات</button><div class="tool-workspace">
 <div class="tool-heading"><span class="tool-symbol" id="activeToolIcon"></span><div><span class="eyebrow" id="activeToolCategory"></span><h1 id="activeToolTitle"></h1><p id="activeToolDescription"></p></div></div><div class="tool-project-bar"><label for="toolProjectName">اسم المشروع</label><input id="toolProjectName" type="text" maxlength="120" placeholder="مثال: أداة الترميز الخاصة بي"><button type="button" id="saveToolProject" class="dashboard-primary">حفظ الأداة كمشروع</button><span id="toolProjectFeedback" aria-live="polite"></span></div><div class="tool-panel" id="toolPanel"></div></div></section>
@@ -140,4 +140,4 @@
     </form>
   </section>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js?v=1.5.0"></script></body></html>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js?v=1.6.0"></script></body></html>
