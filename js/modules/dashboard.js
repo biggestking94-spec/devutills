@@ -39,7 +39,7 @@ async function loadDashboard() {
   byId("projectList").innerHTML = '<p class="dashboard-muted">جارٍ تحميل المشاريع...</p>';
 
   const [profileResult, projectsResult, subscriptionResult, plansResult, usageResult] = await Promise.all([
-    supabase.from("profiles").select("display_name, preferred_locale, profession").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("display_name, preferred_locale, profession, professions").eq("id", user.id).maybeSingle(),
     supabase.from("projects").select("id, name, description, content, created_at, updated_at").eq("user_id", user.id).order("updated_at", { ascending:false }),
     supabase.from("subscriptions").select("status, plan_id, current_period_end").eq("user_id", user.id).order("created_at", { ascending:false }).limit(1).maybeSingle(),
     supabase.from("plans").select("id, name, description").eq("is_active", true),
@@ -50,7 +50,8 @@ async function loadDashboard() {
   const profile = profileResult.data || {};
   byId("profileName").value = profile.display_name || user.user_metadata?.name || "";
   byId("profileLocale").value = profile.preferred_locale || "ar";
-  if (byId("profileProfession")) byId("profileProfession").value = profile.profession || "";
+  const selectedProfessions = Array.isArray(profile.professions) && profile.professions.length ? profile.professions : (profile.profession ? [profile.profession] : []);
+  document.querySelectorAll('input[name="profileProfessions"]').forEach(input => { input.checked = selectedProfessions.includes(input.value); });
 
   const projects = projectsResult.data || [];
   if (projectsResult.error) {
@@ -122,11 +123,12 @@ async function saveProfile(event) {
   button.disabled = true;
   const display_name = byId("profileName").value.trim();
   const preferred_locale = byId("profileLocale").value;
-  const profession = byId("profileProfession")?.value || null;
-  const { error } = await supabase.from("profiles").update({ display_name, preferred_locale, profession }).eq("id", currentUser.id);
+  const professions = [...document.querySelectorAll('input[name="profileProfessions"]:checked')].map(input => input.value);
+  const profession = professions[0] || null;
+  const { error } = await supabase.from("profiles").update({ display_name, preferred_locale, profession, professions }).eq("id", currentUser.id);
   button.disabled = false;
   if (error) setFeedback("profileFeedback", "تعذر حفظ الملف: " + error.message, true);
-  else { setFeedback("profileFeedback", "تم حفظ الملف الشخصي."); window.dispatchEvent(new CustomEvent("devutills:profession-changed", { detail: { profession } })); }
+  else { setFeedback("profileFeedback", "تم حفظ الملف الشخصي."); window.dispatchEvent(new CustomEvent("devutills:profession-changed", { detail: { profession, professions } })); }
 }
 
 async function createProject(event) {
