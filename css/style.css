@@ -24,3 +24,14 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",sans-se
 .tool-icon svg{width:21px;height:21px}
 .tool-symbol svg{width:25px;height:25px}
 .category-icon svg{width:23px;height:23px}
+
+
+/* Search-friendly homepage content */
+.seo-content{margin:42px 0 24px;padding:26px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.seo-content h2{font-size:21px;margin:9px 0 10px}
+.seo-content>p,.seo-content section p{color:var(--muted);font-size:12px;line-height:2}
+.seo-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.seo-columns section{padding:15px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2)}
+.seo-columns h3{font-size:14px;margin:0 0 7px;color:var(--accent)}
+.seo-columns ul{margin:8px 0 0;padding-right:19px;color:var(--muted);font-size:11px;line-height:2}
+@media(max-width:650px){.seo-content{padding:18px}.seo-columns{grid-template-columns:1fr}}
