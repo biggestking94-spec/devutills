@@ -16,3 +16,11 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",sans-se
 .compiler-output{margin:0;padding:15px;min-height:115px;max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);font:12px/1.8 "IBM Plex Mono";text-align:left}
 .compiler-metrics{padding:9px 14px;border-top:1px solid var(--border);font:10px "IBM Plex Mono";color:var(--muted);direction:ltr;text-align:left}
 @media(max-width:520px){.compiler-toolbar{align-items:stretch;flex-direction:column}.compiler-control{max-width:none}.compiler-editor{min-height:250px}.compiler-provider{align-self:flex-start}}
+
+/* Consistent inline SVG icon system */
+.nav-icon,.category-icon,.tool-icon,.tool-symbol,.icon-button,.search-box>span{display:inline-flex;align-items:center;justify-content:center}
+.nav-icon svg,.category-icon svg,.tool-icon svg,.tool-symbol svg,.icon-button svg,.search-box>span svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-link .nav-icon{width:20px;flex:0 0 20px}
+.tool-icon svg{width:21px;height:21px}
+.tool-symbol svg{width:25px;height:25px}
+.category-icon svg{width:23px;height:23px}
