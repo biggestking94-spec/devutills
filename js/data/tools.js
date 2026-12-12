@@ -1,4 +1,4 @@
-export const CATEGORIES = { text:"أدوات النصوص", encoding:"الترميز والتحويل", colors:"الألوان والتصميم", developer:"أدوات المطورين" };
+export const CATEGORIES = { text:"أدوات النصوص", encoding:"الترميز والتحويل", colors:"الألوان والتصميم", developer:"أدوات المطورين", design:"التصميم والوسائط", business:"أدوات الأعمال" };
 export const TOOLS = [
 {id:"word-counter",name:"عداد الكلمات",description:"احسب الكلمات والأحرف والأسطر في النص.",category:"text",icon:"Aa",featured:true},
 {id:"case-converter",name:"تحويل حالة الأحرف",description:"حوّل النص إلى uppercase أو lowercase.",category:"text",icon:"Aa",featured:true},
@@ -10,4 +10,10 @@ export const TOOLS = [
 {id:"text-reverser",name:"عكس النص",description:"اعكس ترتيب أحرف النص بسرعة.",category:"text",icon:"↶"},
 {id:"html-escape",name:"HTML Escape",description:"تحويل الرموز الخاصة إلى HTML entities.",category:"encoding",icon:"</>"},
 {id:"timestamp",name:"Unix Timestamp",description:"تحويل الوقت إلى Unix timestamp والعكس.",category:"developer",icon:"◷"},
-{id:"online-code-compiler",name:"Online Code Compiler",description:"اكتب وشغّل الأكواد البرمجية في عدة لغات واعرض المخرجات والأخطاء.",category:"developer",icon:"</>",featured:true}];
+{id:"online-code-compiler",name:"Online Code Compiler",description:"اكتب وشغّل الأكواد البرمجية في عدة لغات واعرض المخرجات والأخطاء.",category:"developer",icon:"</>",featured:true},
+{id:"website-design-explorer",name:"مستكشف تصميم الموقع",description:"حلّل صورة واجهة الموقع واستخرج الألوان والخطوط والتخطيط والعناصر.",category:"design",icon:"▧",requiresPlan:"pro"},
+{id:"image-security",name:"أداة أمن الصورة",description:"افحص بيانات الصورة الوصفية وخصائص الملف محلياً.",category:"design",icon:"◈",requiresPlan:"pro"},
+{id:"web-bundler",name:"مجمع ملفات ويب",description:"ادمج HTML وCSS وJavaScript في ملف HTML واحد.",category:"developer",icon:"{ }",requiresPlan:"pro"},
+{id:"web-styler",name:"منسق الويب",description:"عاين صفحة HTML مع أنماط جاهزة وأنشئ ملف CSS.",category:"design",icon:"✧",requiresPlan:"pro"},
+{id:"currency-converter",name:"محول العملات",description:"اعرض أسعار الصرف المرجعية وحوّل بين العملات.",category:"business",icon:"⇄",requiresPlan:"pro"},
+{id:"code-translator",name:"محول اللغات البرمجية",description:"حوّل الشيفرة بين لغات برمجية مع توضيح الفروقات.",category:"developer",icon:"⇆",requiresPlan:"pro"}];
