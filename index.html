@@ -102,7 +102,13 @@
   <div class="dashboard-columns">
     <section class="dashboard-panel"><div class="dashboard-panel-head"><div><span class="eyebrow">ACCOUNT</span><h2>الملف الشخصي</h2></div><span class="dashboard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></div>
       <div class="account-email" id="accountEmail">—</div>
-      <form id="profileForm" class="dashboard-form"><label>الاسم الظاهر<input id="profileName" type="text" maxlength="80" placeholder="اسمك"></label><label>مجالك<select id="profileProfession"><option value="">لم أحدد بعد</option><option value="entrepreneur">رائد أعمال</option><option value="designer">مصمم</option><option value="developer">مطور</option><option value="cybersecurity">أمن سيبراني</option><option value="other">أخرى</option></select></label><label>اللغة المفضلة<select id="profileLocale"><option value="ar">العربية</option><option value="en">English</option></select></label><button class="dashboard-primary" type="submit" id="saveProfile">حفظ الملف الشخصي</button><p class="dashboard-feedback" id="profileFeedback" aria-live="polite"></p></form>
+      <form id="profileForm" class="dashboard-form"><label>الاسم الظاهر<input id="profileName" type="text" maxlength="80" placeholder="اسمك"></label><fieldset class="profession-profile-field"><legend>مجالاتك (يمكن اختيار أكثر من مجال)</legend><div class="profession-profile-options">
+          <label><input type="checkbox" name="profileProfessions" value="entrepreneur"> رائد أعمال</label>
+          <label><input type="checkbox" name="profileProfessions" value="designer"> مصمم</label>
+          <label><input type="checkbox" name="profileProfessions" value="developer"> مطور</label>
+          <label><input type="checkbox" name="profileProfessions" value="cybersecurity"> أمن سيبراني</label>
+          <label><input type="checkbox" name="profileProfessions" value="other"> أخرى</label>
+        </div></fieldset><label>اللغة المفضلة<select id="profileLocale"><option value="ar">العربية</option><option value="en">English</option></select></label><button class="dashboard-primary" type="submit" id="saveProfile">حفظ الملف الشخصي</button><p class="dashboard-feedback" id="profileFeedback" aria-live="polite"></p></form>
     </section>
     <section class="dashboard-panel"><div class="dashboard-panel-head"><div><span class="eyebrow">PLAN & ACCESS</span><h2>الخطة والاشتراك</h2></div><span class="dashboard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 10-9 10L3 12z"/></svg></span></div>
       <div class="plan-detail"><strong id="planName">Free</strong><p id="planDescription">الوصول الأساسي إلى الأدوات.</p><small id="subscriptionDetail">لا يوجد اشتراك مدفوع نشط.</small><div class="plan-usage" id="planUsage"><span>المشاريع: —</span><span>تشغيل الأكواد هذا الشهر: —</span></div></div>
@@ -129,7 +135,7 @@
   <section class="profession-card" role="dialog" aria-modal="true" aria-labelledby="professionTitle">
     <span class="eyebrow">PERSONALIZE YOUR WORKSPACE</span>
     <h2 id="professionTitle">ما هو مجالك؟</h2>
-    <p>اختر المجال الأقرب إلى عملك لنرتب الأدوات والاقتراحات بما يناسب اهتماماتك. يمكنك تغيير اختيارك لاحقاً.</p>
+    <p>يمكنك تحديد مجال واحد أو عدة مجالات، وسنرتب الأدوات والاقتراحات وفق اهتماماتك. يمكنك تعديل اختيارك لاحقاً.</p>
     <form id="professionForm">
       <div class="profession-choices" id="professionChoices"></div>
       <p class="profession-message" id="professionMessage" role="status" aria-live="polite"></p>
@@ -140,4 +146,4 @@
     </form>
   </section>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js?v=1.8.0"></script></body></html>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js?v=1.9.0"></script></body></html>
