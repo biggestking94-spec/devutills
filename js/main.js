@@ -5,9 +5,9 @@ import { showView, setActiveNavigation, closeSidebar } from "./modules/navigatio
 import { bindSearch, filterTools } from "./modules/search.js";
 import { renderTool, categoryName } from "./modules/tools.js?v=1.4.0";
 import { initAuth } from "./modules/auth.js";
-import { initOnboarding } from "./modules/onboarding.js?v=1.0.0";
-import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboard.js?v=1.2.0";
-let activeCategory = "all", searchQuery = "", activeTool = null, userProfession = null;
+import { initOnboarding } from "./modules/onboarding.js?v=1.1.0";
+import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboard.js?v=1.3.0";
+let activeCategory = "all", searchQuery = "", activeTool = null, userProfessions = [];
 
 const PROFESSION_TOOL_ORDER = {
  entrepreneur: ["currency-converter","web-bundler","web-styler","website-design-explorer","online-code-compiler","code-translator","image-security"],
@@ -16,18 +16,18 @@ const PROFESSION_TOOL_ORDER = {
  cybersecurity: ["image-security","online-code-compiler","code-translator","web-bundler","website-design-explorer","web-styler","timestamp","json-formatter"]
 };
 function prioritizeTools(tools) {
- const order = PROFESSION_TOOL_ORDER[userProfession];
- if (!order) return tools;
- const rank = new Map(order.map((id, index) => [id, index]));
+ const combined = [...new Set(userProfessions.flatMap(profession => PROFESSION_TOOL_ORDER[profession] || []))];
+ if (!combined.length) return tools;
+ const rank = new Map(combined.map((id, index) => [id, index]));
  return [...tools].sort((a, b) => (rank.get(a.id) ?? 1000) - (rank.get(b.id) ?? 1000));
 }
 async function loadUserProfession(user) {
- userProfession = null;
+ userProfessions = [];
  if (user?.id) {
   try {
    const { data, error } = await (await import("./modules/supabase.js")).supabase
-    .from("profiles").select("profession").eq("id", user.id).maybeSingle();
-   if (!error) userProfession = data?.profession || null;
+    .from("profiles").select("profession, professions").eq("id", user.id).maybeSingle();
+   if (!error) userProfessions = Array.isArray(data?.professions) && data.professions.length ? data.professions : (data?.profession ? [data.profession] : []);
   } catch (error) { console.warn("Unable to load profession preference:", error); }
  }
  renderHome();
@@ -62,5 +62,5 @@ async function openTool(id) { const tool = TOOLS.find(item => item.id === id); i
 function openTools(category = "all") { activeCategory = category; searchQuery = ""; $("#globalSearch").value = ""; $("#toolsTitle").textContent = category === "all" ? "جميع الأدوات" : CATEGORIES[category]; $("#toolsDescription").textContent = category === "all" ? "اختر الأداة المناسبة لمهمتك وابدأ العمل مباشرة." : `استكشف أدوات ${CATEGORIES[category]}.`; $("#currentSection").textContent = category === "all" ? "جميع الأدوات" : CATEGORIES[category]; renderAllTools(); showView("toolsView"); setActiveNavigation("all-tools", category === "all" ? null : category); closeSidebar(); }
 function initNavigation() { $$("[data-view]").forEach(button => button.addEventListener("click", () => { const view = button.dataset.view; if (view === "all-tools") openTools("all"); else if (view === "dashboard") openDashboard(); else { showView("homeView"); $("#currentSection").textContent = "الرئيسية"; setActiveNavigation("home"); closeSidebar(); } })); $$("[data-category]").forEach(button => button.addEventListener("click", () => openTools(button.dataset.category))); $$(".filter-chip").forEach(chip => chip.addEventListener("click", () => { activeCategory = chip.dataset.filter; renderAllTools(); })); $("#backToTools").addEventListener("click", () => openTools("all")); const menuButton = $("#menuToggle"); const sidebar = $("#sidebar"); menuButton.setAttribute("aria-expanded", "false"); menuButton.addEventListener("click", () => { const isOpen = sidebar.classList.toggle("open"); menuButton.setAttribute("aria-expanded", String(isOpen)); menuButton.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة"); }); document.addEventListener("click", event => { if (sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menuButton.contains(event.target)) { sidebar.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "فتح القائمة"); } }); document.addEventListener("keydown", event => { if (event.key === "Escape") { sidebar.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "فتح القائمة"); } }); }
 function initTheme() { setTheme(getTheme()); $("#themeToggle").addEventListener("click", () => { const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; setTheme(next); showToast(next === "light" ? "تم تفعيل الوضع الفاتح." : "تم تفعيل الوضع الداكن."); }); }
-function init() { renderHome(); initNavigation(); initTheme(); initAuth(); initOnboarding(); window.addEventListener("devutills:auth-state", event => loadUserProfession(event.detail?.user || null)); window.addEventListener("devutills:profession-changed", event => { userProfession = event.detail?.profession || null; renderHome(); if (!$("#toolsView").classList.contains("hidden")) renderAllTools(); }); initDashboard(); $("#saveToolProject").addEventListener("click", () => saveToolProject(activeTool, $("#toolPanel"))); window.addEventListener("devutills:open-project", event => { const project = event.detail?.project; const content = project?.content && typeof project.content === "object" ? project.content : {}; const tool = TOOLS.find(item => item.id === content.toolId); if (!tool) { showToast("هذا المشروع لا يحتوي على حالة أداة قابلة للاستعادة."); return; } openTool(tool.id); $("#toolProjectName").value = project.name || ""; const fields = content.fields && typeof content.fields === "object" ? content.fields : {}; requestAnimationFrame(() => { let restored = 0; Object.entries(fields).forEach(([id, state]) => { const node = document.getElementById(id); if (!node || !$("#toolPanel").contains(node)) return; if (node.type === "checkbox" || node.type === "radio") node.checked = Boolean(state.checked); else if ("value" in node) node.value = state.value ?? ""; restored++; }); $("#toolProjectFeedback").textContent = restored ? `تم استعادة ${restored} حقل من المشروع.` : "هذا المشروع لا يحتوي على مدخلات محفوظة."; showToast(restored ? "تم فتح المشروع واستعادة بيانات الأداة." : "تم فتح المشروع، لكن لم توجد مدخلات محفوظة."); }); }); bindSearch(query => { searchQuery = query; if (!$("#toolsView").classList.contains("hidden")) renderAllTools(); else openTools("all"); searchQuery = query; renderAllTools(); }); }
+function init() { renderHome(); initNavigation(); initTheme(); initAuth(); initOnboarding(); window.addEventListener("devutills:auth-state", event => loadUserProfession(event.detail?.user || null)); window.addEventListener("devutills:profession-changed", event => { userProfessions = Array.isArray(event.detail?.professions) ? event.detail.professions : (event.detail?.profession ? [event.detail.profession] : []); renderHome(); if (!$("#toolsView").classList.contains("hidden")) renderAllTools(); }); initDashboard(); $("#saveToolProject").addEventListener("click", () => saveToolProject(activeTool, $("#toolPanel"))); window.addEventListener("devutills:open-project", event => { const project = event.detail?.project; const content = project?.content && typeof project.content === "object" ? project.content : {}; const tool = TOOLS.find(item => item.id === content.toolId); if (!tool) { showToast("هذا المشروع لا يحتوي على حالة أداة قابلة للاستعادة."); return; } openTool(tool.id); $("#toolProjectName").value = project.name || ""; const fields = content.fields && typeof content.fields === "object" ? content.fields : {}; requestAnimationFrame(() => { let restored = 0; Object.entries(fields).forEach(([id, state]) => { const node = document.getElementById(id); if (!node || !$("#toolPanel").contains(node)) return; if (node.type === "checkbox" || node.type === "radio") node.checked = Boolean(state.checked); else if ("value" in node) node.value = state.value ?? ""; restored++; }); $("#toolProjectFeedback").textContent = restored ? `تم استعادة ${restored} حقل من المشروع.` : "هذا المشروع لا يحتوي على مدخلات محفوظة."; showToast(restored ? "تم فتح المشروع واستعادة بيانات الأداة." : "تم فتح المشروع، لكن لم توجد مدخلات محفوظة."); }); }); bindSearch(query => { searchQuery = query; if (!$("#toolsView").classList.contains("hidden")) renderAllTools(); else openTools("all"); searchQuery = query; renderAllTools(); }); }
 init();
