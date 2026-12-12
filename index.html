@@ -5,13 +5,13 @@
 <meta name="description" content="Devutills — مجموعة أدوات عملية للمطورين."><title>Devutills | أدوات المطورين</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.1.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0">
+<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0">
 </head><body><div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#" aria-label="Devutills الرئيسية"><span class="brand-mark">&lt;/&gt;</span><span>Devutills<small>Developer toolkit</small></span></a>
 <div class="sidebar-label">القائمة الرئيسية</div><nav class="main-nav" aria-label="التنقل الرئيسي">
-<button class="nav-link active" data-view="home"><span>⌂</span> الرئيسية</button><button class="nav-link" data-view="all-tools"><span>▦</span> جميع الأدوات</button>
-<button class="nav-link" id="dashboardNav" data-view="dashboard" hidden><span>▣</span> لوحة المستخدم</button>
-<button class="nav-link" data-category="text"><span>T</span> أدوات النصوص</button><button class="nav-link" data-category="encoding"><span>⌘</span> الترميز والتحويل</button>
-<button class="nav-link" data-category="colors"><span>◉</span> الألوان والتصميم</button><button class="nav-link" data-category="developer"><span>{ }</span> أدوات المطورين</button></nav>
+<button class="nav-link active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></span> الرئيسية</button><button class="nav-link" data-view="all-tools"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span> جميع الأدوات</button>
+<button class="nav-link" id="dashboardNav" data-view="dashboard" hidden><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span> لوحة المستخدم</button>
+<button class="nav-link" data-category="text"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14M8 19h8"/></svg></span> أدوات النصوص</button><button class="nav-link" data-category="encoding"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg></span> الترميز والتحويل</button>
+<button class="nav-link" data-category="colors"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span> الألوان والتصميم</button><button class="nav-link" data-category="developer"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-5 6 5 6m8-12 5 6-5 6m-3-14-2 16"/></svg></span> أدوات المطورين</button></nav>
 <div class="sidebar-bottom"><div class="sidebar-note"><strong>مساحة المطور</strong><p>أدواتك اليومية في مكان واحد.</p></div><span class="version">DEVUTILLS · v1.0</span></div></aside>
 <main class="main-content"><header class="topbar"><button class="icon-button mobile-menu" id="menuToggle" aria-label="فتح القائمة">☰</button>
 <div class="breadcrumb"><span>Devutills</span><b>/</b><strong id="currentSection">الرئيسية</strong></div><div class="top-actions"><label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="ابحث عن أداة..." autocomplete="off"><kbd>⌕</kbd></label>
@@ -52,13 +52,11 @@
 <footer class="footer"><span>© 2026 Devutills</span><span>Built for developers <b>✦</b></span></footer></main></div><div class="auth-modal" id="authModal" hidden><section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
 <button class="auth-close" id="authClose" type="button" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 <div class="auth-brand"><span class="auth-brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m11 9-6 7 6 7M21 9l6 7-6 7M18 6l-4 20"/></svg></span><span>Devutills</span></div>
-<div class="auth-heading"><span class="auth-eyebrow">SECURE PASSWORDLESS ACCESS</span><h2 id="authTitle">Sign in to Devutills</h2><p class="auth-subtitle" id="authSubtitle">Enter your email to receive a one-time sign-in code.</p></div>
+<div class="auth-heading"><span class="auth-eyebrow">SECURE PASSWORDLESS ACCESS</span><h2 id="authTitle">Sign in to Devutills</h2><p class="auth-subtitle" id="authSubtitle">Enter your email and we will send you a secure sign-in link.</p></div>
 <form id="authForm" novalidate>
 <label class="auth-field" id="authEmailField">Email address<input id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
-<label class="auth-field" id="authCodeField" hidden>6-digit verification code<input id="authCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" minlength="6" placeholder="000000" aria-describedby="authCodeHint"></label>
-<p class="auth-hint" id="authCodeHint" hidden>Enter the six-digit code sent to your email address.</p>
 <p class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
 <button class="auth-submit" id="authSubmit" type="submit">Continue with email <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
 </form>
-<div class="auth-secondary" id="authSecondary" hidden><button type="button" id="authResend" disabled>Resend code in <span id="authCountdown">60</span>s</button><button type="button" id="authChangeEmail">Change email</button></div>
-</section></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js?v=1.3.0"></script></body></html>
+
+</section></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js?v=1.4.0"></script></body></html>
