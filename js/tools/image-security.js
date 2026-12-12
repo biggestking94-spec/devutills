@@ -1,0 +1,11 @@
+export default {
+ id:"image-security",
+ mount({root}) {
+  root.innerHTML=`<label class="field-label" for="imageFile">اختر صورة لفحص بياناتها</label><input class="tool-input" id="imageFile" type="file" accept="image/*"><label class="privacy-warning"><input type="checkbox" id="showGps"> أوافق على إظهار إحداثيات GPS إن كانت موجودة في بيانات الصورة</label><p class="helper-text">يتم فحص الملف داخل المتصفح. لا يتم رفع الصورة إلى خادم Devutills. قد تحتوي بيانات GPS على موقع حساس.</p><div id="imageFacts" class="metadata-grid"></div><div id="exifFacts" class="metadata-grid"></div>`;
+  const input=root.querySelector("#imageFile"),facts=root.querySelector("#imageFacts"),exif=root.querySelector("#exifFacts"),gps=root.querySelector("#showGps");let parsed={};
+  const row=(k,v)=>`<div class="metadata-item"><small>${k}</small><strong>${String(v??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}</strong></div>`;
+  async function inspect(){const f=input.files?.[0];facts.innerHTML="";exif.innerHTML="";if(!f)return;const url=URL.createObjectURL(f);const img=new Image();img.onload=()=>{facts.innerHTML=[row("اسم الملف",f.name),row("النوع",f.type||"غير معروف"),row("الحجم",(f.size/1024).toFixed(1)+" KB"),row("الأبعاد",img.naturalWidth+" × "+img.naturalHeight),row("آخر تعديل",new Date(f.lastModified).toLocaleString())].join("");URL.revokeObjectURL(url);};img.src=url;try{const exifr=await import("https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.esm.mjs");parsed=await exifr.parse(f,{gps:true})||{};renderExif();}catch{exif.textContent="تعذر قراءة EXIF. قد لا تحتوي الصورة على بيانات وصفية أو تعذر تحميل قارئ البيانات."}}
+  function renderExif(){const allowed=["Make","Model","Software","DateTimeOriginal","CreateDate","ModifyDate","Orientation","LensModel","FNumber","ExposureTime","ISO","GPSLatitude","GPSLongitude"];exif.innerHTML=allowed.filter(k=>parsed[k]!=null&&(!k.startsWith("GPS")||gps.checked)).map(k=>row(k,Array.isArray(parsed[k])?parsed[k].join(", "):parsed[k])).join("")||"لا توجد بيانات EXIF قابلة للعرض وفق الاختيار الحالي.";}
+  input.addEventListener("change",inspect);gps.addEventListener("change",renderExif);
+ }
+};
