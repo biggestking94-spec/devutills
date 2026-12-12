@@ -19,10 +19,10 @@ export const TOOL_MODULES = {
   "word-counter": wordCounter, "case-converter": caseConverter, "remove-spaces": removeSpaces,
   "base64": base64, "url-encoder": urlEncoder, "json-formatter": jsonFormatter,
   "color-picker": colorPicker, "text-reverser": textReverser, "html-escape": htmlEscape, "timestamp": timestamp, "online-code-compiler": onlineCodeCompiler,
-  "websiteDesignExplorer": websiteDesignExplorer,
-  "imageSecurity": imageSecurity,
-  "webBundler": webBundler,
-  "webStyler": webStyler,
-  "currencyConverter": currencyConverter,
-  "codeTranslator": codeTranslator
+  "website-design-explorer": websiteDesignExplorer,
+  "image-security": imageSecurity,
+  "web-bundler": webBundler,
+  "web-styler": webStyler,
+  "currency-converter": currencyConverter,
+  "code-translator": codeTranslator
 };
