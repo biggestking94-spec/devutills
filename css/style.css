@@ -35,3 +35,23 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",sans-se
 .seo-columns h3{font-size:14px;margin:0 0 7px;color:var(--accent)}
 .seo-columns ul{margin:8px 0 0;padding-right:19px;color:var(--muted);font-size:11px;line-height:2}
 @media(max-width:650px){.seo-content{padding:18px}.seo-columns{grid-template-columns:1fr}}
+
+/* Paid tools workspace */
+.design-preview{margin:14px 0;max-height:360px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--bg);padding:10px}
+.design-preview img{display:block;max-width:100%;max-height:330px;object-fit:contain;margin:auto}
+.design-analysis{margin-top:14px;min-height:180px;white-space:pre-wrap;overflow:auto}
+.privacy-warning{display:flex;align-items:flex-start;gap:9px;margin:14px 0;padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);font-size:11px;line-height:1.8}
+.privacy-warning input{margin-top:4px;accent-color:var(--accent)}
+.metadata-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.metadata-item{display:grid;gap:4px;padding:11px;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;min-width:0}
+.metadata-item small{font-size:10px;color:var(--muted)}
+.metadata-item strong{font-size:11px;overflow-wrap:anywhere;direction:auto}
+.styler-preview{height:340px;margin:15px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:white}
+.styler-preview iframe{width:100%;height:100%;border:0;background:white}
+.currency-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.currency-top strong{font-size:14px}
+.currency-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:17px 0}
+.currency-form label{display:grid;gap:6px;font-size:11px;color:var(--muted)}
+.currency-result{padding:17px;border:1px solid var(--border);border-radius:10px;background:var(--accent-soft);color:var(--accent);font:700 22px "IBM Plex Mono";direction:ltr;text-align:center;overflow-wrap:anywhere}
+.currency-rates{margin-top:10px;color:var(--muted);font:11px "IBM Plex Mono";direction:ltr}
+@media(max-width:600px){.metadata-grid{grid-template-columns:1fr}.currency-form{grid-template-columns:1fr}.currency-result{font-size:18px}}
