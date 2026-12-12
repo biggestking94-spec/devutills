@@ -9,8 +9,20 @@ import textReverser from "./text-reverser.js";
 import htmlEscape from "./html-escape.js";
 import timestamp from "./timestamp.js";
 import onlineCodeCompiler from "./online-code-compiler.js";
+import websiteDesignExplorer from "./website-design-explorer.js";
+import imageSecurity from "./image-security.js";
+import webBundler from "./web-bundler.js";
+import webStyler from "./web-styler.js";
+import currencyConverter from "./currency-converter.js";
+import codeTranslator from "./code-translator.js";
 export const TOOL_MODULES = {
   "word-counter": wordCounter, "case-converter": caseConverter, "remove-spaces": removeSpaces,
   "base64": base64, "url-encoder": urlEncoder, "json-formatter": jsonFormatter,
-  "color-picker": colorPicker, "text-reverser": textReverser, "html-escape": htmlEscape, "timestamp": timestamp, "online-code-compiler": onlineCodeCompiler
+  "color-picker": colorPicker, "text-reverser": textReverser, "html-escape": htmlEscape, "timestamp": timestamp, "online-code-compiler": onlineCodeCompiler,
+  "websiteDesignExplorer": websiteDesignExplorer,
+  "imageSecurity": imageSecurity,
+  "webBundler": webBundler,
+  "webStyler": webStyler,
+  "currencyConverter": currencyConverter,
+  "codeTranslator": codeTranslator
 };
