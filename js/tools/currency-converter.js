@@ -1,0 +1,10 @@
+export default {
+ id:"currency-converter",
+ mount({root}) {
+  root.innerHTML=`<div class="currency-top"><strong>أسعار الصرف المرجعية</strong><button class="secondary-button" id="refreshRates">تحديث الأسعار</button></div><p class="helper-text" id="rateUpdated">جارٍ تحميل الأسعار...</p><div class="currency-form"><label>المبلغ<input class="tool-input" id="currencyAmount" type="number" min="0" step="any" value="1"></label><label>من<select class="tool-input" id="currencyFrom"></select></label><label>إلى<select class="tool-input" id="currencyTo"></select></label></div><div class="currency-result" id="currencyResult">—</div><div class="currency-rates" id="currencyRates"></div><p class="helper-text">الأسعار من Frankfurter، وهي أسعار مرجعية تُحدّث عادةً في أيام العمل وليست أسعاراً لحظية.</p>`;
+  const from=root.querySelector("#currencyFrom"),to=root.querySelector("#currencyTo"),amount=root.querySelector("#currencyAmount"),result=root.querySelector("#currencyResult"),updated=root.querySelector("#rateUpdated");let rates={},date="",base="USD";
+  async function load(){updated.textContent="جارٍ تحديث الأسعار...";try{const r=await fetch("https://api.frankfurter.dev/v1/latest?base=USD");if(!r.ok)throw Error("تعذر الاتصال بمصدر أسعار الصرف.");const data=await r.json();rates={...data.rates,USD:1};date=data.date;const codes=Object.keys(rates).sort();for(const s of [from,to]){const old=s.value;s.innerHTML=codes.map(c=>'<option value="'+c+'">'+c+'</option>').join("");s.value=codes.includes(old)?old:(s===from?"USD":"EUR");}updated.textContent="تاريخ الأسعار المرجعية: "+date;convert();}catch(e){updated.textContent=e.message;}}
+  function convert(){if(!Object.keys(rates).length)return;const a=Number(amount.value)||0,f=from.value,t=to.value;const value=a*(rates[t]/rates[f]);result.textContent=value.toLocaleString(undefined,{maximumFractionDigits:6})+" "+t;root.querySelector("#currencyRates").textContent="1 "+f+" ≈ "+(rates[t]/rates[f]).toFixed(6)+" "+t;}
+  [from,to,amount].forEach(n=>n.addEventListener("input",convert));root.querySelector("#refreshRates").addEventListener("click",load);load();
+ }
+};
