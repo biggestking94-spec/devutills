@@ -24,7 +24,7 @@ function renderChoices() {
   if (!root || root.dataset.ready) return;
   root.innerHTML = choices.map(([value, label, description]) => `
     <label class="profession-option">
-      <input type="radio" name="profession" value="${value}">
+      <input type="checkbox" name="profession" value="${value}">
       <span class="profession-option-copy"><strong>${label}</strong><small>${description}</small></span>
       <span class="profession-option-check" aria-hidden="true">✓</span>
     </label>`).join("");
@@ -45,11 +45,10 @@ async function checkProfile(user) {
   if (!user) { hide(); return; }
   try {
     const { data, error } = await supabase
-      .from("profiles").select("profession").eq("id", user.id).maybeSingle();
+      .from("profiles").select("profession, professions").eq("id", user.id).maybeSingle();
     if (error) throw error;
-    if (!data?.profession) {
-      const selected = document.querySelector('input[name="profession"]:checked');
-      if (selected) selected.checked = false;
+    if (!(Array.isArray(data?.professions) && data.professions.length) && !data?.profession) {
+      document.querySelectorAll('input[name="profession"]').forEach(input => { input.checked = false; });
       setMessage("");
       show();
     } else hide();
@@ -63,21 +62,21 @@ async function checkProfile(user) {
 async function saveProfession(event) {
   event.preventDefault();
   if (!activeUserId || saving) return;
-  const selected = document.querySelector('input[name="profession"]:checked');
-  if (!selected) { setMessage("اختر المجال أولاً.", true); return; }
+  const selected = [...document.querySelectorAll('input[name="profession"]:checked')].map(input => input.value);
+  if (!selected.length) { setMessage("اختر مجالاً واحداً على الأقل.", true); return; }
   saving = true;
   const button = byId("saveProfession");
   button.disabled = true;
   setMessage("جارٍ حفظ اختيارك...");
   try {
     const { error } = await supabase.from("profiles")
-      .update({ profession: selected.value }).eq("id", activeUserId);
+      .update({ professions: selected, profession: selected[0] }).eq("id", activeUserId);
     if (error) throw error;
-    setMessage("تم حفظ مجالك بنجاح.");
-    window.dispatchEvent(new CustomEvent("devutills:profession-changed", { detail: { profession: selected.value } }));
+    setMessage("تم حفظ مجالاتك بنجاح.");
+    window.dispatchEvent(new CustomEvent("devutills:profession-changed", { detail: { professions: selected, profession: selected[0] } }));
     window.setTimeout(hide, 500);
   } catch (error) {
-    setMessage("تعذر حفظ المجال: " + (error.message || "خطأ غير معروف"), true);
+    setMessage("تعذر حفظ المجالات: " + (error.message || "خطأ غير معروف"), true);
   } finally {
     saving = false;
     button.disabled = false;
