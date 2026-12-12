@@ -126,7 +126,7 @@ async function saveProfile(event) {
   const { error } = await supabase.from("profiles").update({ display_name, preferred_locale, profession }).eq("id", currentUser.id);
   button.disabled = false;
   if (error) setFeedback("profileFeedback", "تعذر حفظ الملف: " + error.message, true);
-  else setFeedback("profileFeedback", "تم حفظ الملف الشخصي.");
+  else { setFeedback("profileFeedback", "تم حفظ الملف الشخصي."); window.dispatchEvent(new CustomEvent("devutills:profession-changed", { detail: { profession } })); }
 }
 
 async function createProject(event) {
