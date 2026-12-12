@@ -1,0 +1,10 @@
+export default {
+ id:"website-design-explorer",
+ mount({root}) {
+  root.innerHTML=`<label class="field-label" for="designImage">ارفع صورة واجهة الموقع</label><input class="tool-input" id="designImage" type="file" accept="image/png,image/jpeg,image/webp"><p class="helper-text">يرسل التحليل الصورة إلى خادم Devutills ومزود الذكاء الاصطناعي لتحليلها. لا ترفع صوراً خاصة أو تحتوي بيانات شخصية.</p><div id="designPreview" class="design-preview"></div><button class="action-button" id="analyzeDesign" disabled>تحليل التصميم</button><pre class="tool-textarea design-analysis" id="designResult" aria-live="polite">ستظهر هنا نتيجة تحليل الألوان والخطوط والتخطيط والعناصر.</pre>`;
+  const file=root.querySelector("#designImage"),btn=root.querySelector("#analyzeDesign"),preview=root.querySelector("#designPreview"),out=root.querySelector("#designResult");
+  let selected=null;
+  file.addEventListener("change",()=>{selected=file.files?.[0]||null;btn.disabled=!selected;if(selected){const url=URL.createObjectURL(selected);preview.innerHTML="";const img=document.createElement("img");img.src=url;img.alt="معاينة الصورة المختارة";preview.append(img);}});
+  btn.addEventListener("click",async()=>{if(!selected)return;if(selected.size>3*1024*1024){out.textContent="حجم الصورة يتجاوز 3MB.";return;}btn.disabled=true;out.textContent="جارٍ تحليل الصورة...";try{const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(selected);});const {data:{session}}=await (await import("../modules/supabase.js")).supabase.auth.getSession();if(!session)throw new Error("سجّل الدخول أولاً.");const response=await fetch("/api/ai/tool",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({action:"analyze_design",mimeType:selected.type,imageBase64:base64})});const data=await response.json();if(!response.ok)throw new Error(data.message||"تعذر تحليل الصورة.");out.textContent=data.result;}catch(error){out.textContent=error.message;}finally{btn.disabled=!selected;}});
+ }
+};
