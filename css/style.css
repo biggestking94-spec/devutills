@@ -55,3 +55,12 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",sans-se
 .currency-result{padding:17px;border:1px solid var(--border);border-radius:10px;background:var(--accent-soft);color:var(--accent);font:700 22px "IBM Plex Mono";direction:ltr;text-align:center;overflow-wrap:anywhere}
 .currency-rates{margin-top:10px;color:var(--muted);font:11px "IBM Plex Mono";direction:ltr}
 @media(max-width:600px){.metadata-grid{grid-template-columns:1fr}.currency-form{grid-template-columns:1fr}.currency-result{font-size:18px}}
+
+/* Multiple profession selection */
+.profession-option input{accent-color:var(--accent);width:17px;height:17px;flex:0 0 auto}
+.profession-profile-field{border:0;padding:0;margin:0;min-width:0}
+.profession-profile-field legend{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.profession-profile-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:9px}
+.profession-profile-options label{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text);font-weight:500}
+.profession-profile-options input{width:16px;height:16px;accent-color:var(--accent)}
+@media(max-width:520px){.profession-profile-options{grid-template-columns:1fr}}
