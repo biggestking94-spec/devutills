@@ -51,10 +51,12 @@ module.exports=async function(req,res){
       if(upstream.status===429){
         const detail=String(data?.error?.message||"").toLowerCase();
         const kind=String(data?.error?.type||"").toLowerCase();
-        const isCredit=code==="credit_balance_exhausted"||detail.includes("billing")||detail.includes("purchase credits")||detail.includes("quota")||kind==="insufficient_quota";
-        const isSpend=code==="project_spend_limit_exceeded"||code==="organization_spend_limit_exceeded"||code==="api_key_spend_limit_exceeded"||code==="organization_usage_limit_exceeded";
-        if(isCredit)return send(res,503,{error:"OPENAI_CREDITS_REQUIRED",message:"رصيد OpenAI API غير كافٍ أو نفد. تحقق من رصيد وفوترة API للمشروع المرتبط بالمفتاح."});
-        if(isSpend)return send(res,503,{error:"OPENAI_SPEND_LIMIT",message:"تم بلوغ حد الإنفاق أو الاستخدام في مشروع OpenAI. راجع حدود المشروع والحساب."});
+        const isCredit=code==="credit_balance_exhausted";
+        const isSpend=["project_spend_limit_exceeded","organization_spend_limit_exceeded","api_key_spend_limit_exceeded","organization_usage_limit_exceeded"].includes(code);
+        const isQuota=kind==="insufficient_quota"||detail.includes("exceeded your current quota")||detail.includes("billing");
+        if(isCredit)return send(res,503,{error:"OPENAI_CREDITS_REQUIRED",message:"رصيد OpenAI API المسبق غير كافٍ. يحتاج مسؤول الحساب إلى مراجعة رصيد API."});
+        if(isSpend)return send(res,503,{error:"OPENAI_SPEND_LIMIT",message:"تم بلوغ حد الإنفاق أو الاستخدام في مشروع OpenAI. يحتاج مسؤول الحساب إلى مراجعة حدود المشروع والحساب."});
+        if(isQuota)return send(res,503,{error:"OPENAI_QUOTA_OR_BILLING",message:"وصل مشروع OpenAI إلى حد الاستخدام أو الفوترة. راجع صفحة الاستخدام وحدود الإنفاق لمعرفة السبب الدقيق."});
         return send(res,503,{error:"OPENAI_TEMPORARY_RATE_LIMIT",message:"طلبات مساعد Devutills تجاوزت الحد المؤقت. انتظر قليلاً ثم حاول مجدداً."});
       }
       return send(res,502,{error:"OPENAI_UPSTREAM_ERROR",message:"تعذر على خدمة الذكاء الاصطناعي إكمال الطلب حالياً."});
