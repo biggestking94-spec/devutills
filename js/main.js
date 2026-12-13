@@ -10,10 +10,10 @@ import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboa
 let activeCategory = "all", searchQuery = "", activeTool = null, userProfessions = [];
 
 const PROFESSION_TOOL_ORDER = {
- entrepreneur: ["currency-converter","web-bundler","web-styler","website-design-explorer","online-code-compiler","code-translator","image-security"],
- designer: ["website-design-explorer","web-styler","image-security","web-bundler","color-picker","currency-converter","code-translator","online-code-compiler"],
- developer: ["online-code-compiler","web-bundler","code-translator","web-styler","website-design-explorer","image-security","json-formatter","timestamp"],
- cybersecurity: ["image-security","online-code-compiler","code-translator","web-bundler","website-design-explorer","web-styler","timestamp","json-formatter"]
+ entrepreneur: ["currency-converter","pwa-generator","python-app-config","web-bundler","web-styler","website-design-explorer","online-code-compiler","code-translator","image-security"],
+ designer: ["website-design-explorer","web-ui-converter","web-styler","image-security","web-bundler","code-formatter","color-picker","currency-converter","code-translator","online-code-compiler"],
+ developer: ["online-code-compiler","web-ui-converter","code-formatter","python-app-config","pwa-generator","web-bundler","code-translator","web-styler","website-design-explorer","image-security","json-formatter","timestamp"],
+ cybersecurity: ["image-security","online-code-compiler","code-formatter","code-translator","web-bundler","website-design-explorer","web-styler","timestamp","json-formatter"]
 };
 function prioritizeTools(tools) {
  const combined = [...new Set(userProfessions.flatMap(profession => PROFESSION_TOOL_ORDER[profession] || []))];
