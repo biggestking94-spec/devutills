@@ -14,6 +14,9 @@ export function initI18n(){
   const headings=[...document.querySelectorAll(".section-heading h2")];const ar=["ابدأ من هنا","تصفح حسب التصنيف"];const enH=["Get started","Browse categories"];headings.forEach((n,i)=>n.textContent=en?(enH[i]||n.textContent):(ar[i]||n.textContent));
   document.querySelectorAll(".filter-chip").forEach(n=>{const arText=n.dataset.filter==="all"?"الكل":n.dataset.filter==="text"?"النصوص":n.dataset.filter==="encoding"?"الترميز":n.dataset.filter==="colors"?"الألوان":n.dataset.filter==="developer"?"المطورين":n.dataset.filter==="design"?"التصميم والوسائط":"الأعمال";n.textContent=en?(dict[arText]||arText):arText;});
   document.querySelectorAll(".category-card").forEach((n,i)=>{const a=["أدوات النصوص","الترميز والتحويل","الألوان والتصميم","أدوات المطورين"],b=["Text tools","Encoding","Colors & design","Developer tools"];const title=n.querySelector("strong");if(title)title.textContent=en?b[i]:a[i];});
+  const current=document.getElementById("currentSection");if(current&&en){const view=document.querySelector(".page-view:not(.hidden)")?.id;current.textContent=view==="toolsView"?"All tools":view==="dashboardView"?"Dashboard":view==="homeView"?"Home":current.textContent;}
+  const toolsTitle=document.getElementById("toolsTitle");if(toolsTitle&&en)toolsTitle.textContent="All tools";
+  const toolsDescription=document.getElementById("toolsDescription");if(toolsDescription&&en)toolsDescription.textContent="Choose a tool and start working.";
   const search=document.getElementById("globalSearch");if(search)search.placeholder=en?"Search tools...":"ابحث عن أداة...";
   const ask=document.getElementById("platformAsk");if(ask)ask.placeholder=en?"Ask about Devutills and its tools...":"اسأل عن Devutills وأدواتها...";
   const askBtn=document.querySelector("#platformAskForm button");if(askBtn)askBtn.textContent=en?"Ask assistant":"اسأل المساعد";
