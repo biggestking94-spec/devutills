@@ -2162,11 +2162,8 @@
         "ابحث في عناصر 3D والأنيميشن (مكعب، حركة، بطاقة، انتقالات)..."
       );
 
-      stage.appendChild(templatesPage);
-      stage.appendChild(designsPage);
-      stage.appendChild(editorPage);
       stage.appendChild(toolsPage);
-      stage.appendChild(motion3dPage);
+      stage.appendChild(editorPage);
 
       stage.querySelectorAll(".fordev-page-section").forEach((p) => {
         p.style.minWidth = "100%";
