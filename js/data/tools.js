@@ -12,7 +12,7 @@ export const TOOLS = [
 {id:"timestamp",name:"Unix Timestamp",description:"تحويل الوقت إلى Unix timestamp والعكس.",category:"developer",icon:"◷"},
 {id:"online-code-compiler",name:"Online Code Compiler",description:"اكتب وشغّل الأكواد البرمجية في عدة لغات واعرض المخرجات والأخطاء.",category:"developer",icon:"</>",featured:true},
 {id:"website-design-explorer",name:"مستكشف تصميم الموقع",description:"حلّل صورة واجهة الموقع واستخرج الألوان والخطوط والتخطيط والعناصر.",category:"design",icon:"▧",requiresPlan:"pro"},
-{id:"image-security",name:"أداة أمن الصورة",description:"افحص بيانات الصورة الوصفية وخصائص الملف محلياً.",category:"design",icon:"◈",requiresPlan:"pro"},
+{id:"image-security",name:"أداة أمن الصورة",description:"افحص بيانات الصورة الوصفية وخصائص الملف محلياً.",category:"design",icon:"◈"},
 {id:"web-bundler",name:"مجمع ملفات ويب",description:"ادمج HTML وCSS وJavaScript في ملف HTML واحد.",category:"developer",icon:"{ }",requiresPlan:"pro"},
 {id:"web-styler",name:"منسق الويب",description:"عاين صفحة HTML مع أنماط جاهزة وأنشئ ملف CSS.",category:"design",icon:"✧",requiresPlan:"pro"},
 {id:"currency-converter",name:"محول العملات",description:"اعرض أسعار الصرف المرجعية وحوّل بين العملات.",category:"business",icon:"⇄",requiresPlan:"pro"},
