@@ -15,6 +15,7 @@ import webBundler from "./web-bundler.js";
 import webStyler from "./web-styler.js";
 import currencyConverter from "./currency-converter.js";
 import codeTranslator from "./code-translator.js";
+import fordevStudio from "./fordev-studio.js";
 export const TOOL_MODULES = {
   "word-counter": wordCounter, "case-converter": caseConverter, "remove-spaces": removeSpaces,
   "base64": base64, "url-encoder": urlEncoder, "json-formatter": jsonFormatter,
@@ -24,5 +25,6 @@ export const TOOL_MODULES = {
   "web-bundler": webBundler,
   "web-styler": webStyler,
   "currency-converter": currencyConverter,
-  "code-translator": codeTranslator
+  "code-translator": codeTranslator,
+  "fordev-studio": fordevStudio
 };
