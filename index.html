@@ -62,7 +62,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css?v=1.6.2"><link rel="stylesheet" href="./css/motion.css?v=1.0.0"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0"><link rel="stylesheet" href="./css/onboarding.css?v=1.1.0">
+<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css?v=1.6.2"><link rel="stylesheet" href="./css/motion.css?v=1.0.0"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0"><link rel="stylesheet" href="./css/onboarding.css?v=1.1.0"><link rel="stylesheet" href="./css/hero.css?v=1.0.0">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -77,9 +77,97 @@
 <main class="main-content"><header class="topbar"><button class="icon-button mobile-menu" id="menuToggle" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="breadcrumb"><span>Devutills</span><b>/</b><strong id="currentSection">الرئيسية</strong></div><div class="top-actions"><label class="search-box"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><input id="globalSearch" type="search" placeholder="ابحث عن أداة..." autocomplete="off"><kbd>⌕</kbd></label>
 <button class="icon-button" id="languageToggle" type="button" aria-label="تبديل اللغة" title="تبديل اللغة">EN</button><button class="icon-button" id="themeToggle" aria-label="تبديل المظهر" title="تبديل المظهر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button><button class="auth-open" id="authOpen" type="button">تسجيل الدخول</button></div></header>
-<section class="page-view" id="homeView"><div class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> WORK SMARTER, BUILD FASTER</span><h1>كل أدواتك البرمجية،<br><em>في مساحة واحدة.</em></h1>
-<p>مجموعة عملية من الأدوات التي تساعدك على الكتابة والتحويل والتنسيق وإنجاز مهام التطوير بسرعة.</p><button class="primary-button" data-view="all-tools">استكشف الأدوات <span>←</span></button></div>
-<div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="code-card"><div class="code-dots"><i></i><i></i><i></i></div><div><span class="code-muted">const</span> <span class="code-blue">developer</span> = {</div><div class="indent"><span class="code-green">create</span>: <span class="code-orange">true</span>,</div><div class="indent"><span class="code-green">build</span>: <span class="code-orange">"anything"</span></div><div>};</div><div class="code-cursor"></div></div><span class="floating-tag tag-one">{ }</span><span class="floating-tag tag-two">01 / DEV</span></div></div>
+<section class="page-view" id="homeView"><div class="hero hero-redesigned">
+  <div class="hero-side">
+    <article class="hero-panel projects-preview">
+      <span class="panel-kicker">YOUR WORKSPACE</span>
+      <h2>لوحة تعرض المشاريع</h2>
+      <p>مساحة منظمة لمتابعة أعمالك والعودة إلى مشاريعك بسرعة.</p>
+      <div class="project-mini-list">
+        <div class="project-mini"><span>مشروعك القادم</span><small>READY TO BUILD</small></div>
+        <div class="project-mini"><span>أدواتك المفضلة</span><small>QUICK ACCESS</small></div>
+      </div>
+    </article>
+    <article class="hero-panel plan-preview">
+      <span class="panel-kicker">YOUR PLAN</span>
+      <h2>الخطة الحالية</h2>
+      <div class="plan-row"><span class="plan-name">BUSINESS</span><span class="plan-pill">نشطة</span></div>
+      <div class="usage-track"><span></span></div>
+      <div class="usage-caption"><span>الاستخدام الحالي</span><span>62%</span></div>
+      <p style="margin-top:12px">تابع استخدامك وأدر أدواتك من مساحة واحدة.</p>
+    </article>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-copy">
+      <span class="eyebrow"><i></i> WORK SMARTER · BUILD FASTER</span>
+      <h1>أفكارك تتحول إلى <em>إنجازات.</em></h1>
+      <p>كل ما تحتاجه للتصميم والتطوير والعمل الإبداعي، في مساحة واحدة.</p>
+      <button class="primary-button" data-view="all-tools">استكشف الأدوات <span>←</span></button>
+    </div>
+    <div class="matrix-stage" aria-hidden="true">
+      <canvas id="heroMatrix"></canvas>
+      <div class="matrix-vignette"></div>
+      <div class="scene-glow"></div>
+      <svg class="developer-scene" viewBox="0 0 720 520" role="img" aria-label="مبرمج يجلس على كرسي أمام طاولة ويعمل على حاسوبه المحمول">
+        <g class="scene-soft">
+          <path d="M202 205 Q155 190 150 250 L150 372 Q150 390 171 390 L236 390"/>
+          <path d="M232 378 L520 378 M180 415 L590 415"/>
+        </g>
+        <g class="scene-line scene-draw">
+          <!-- ergonomic chair -->
+          <path d="M225 202 Q190 188 178 218 L169 318 Q166 346 194 351 L252 351"/>
+          <path d="M178 240 Q151 252 157 292 L164 325"/>
+          <path d="M200 351 L200 393 M200 393 L164 414 M200 393 L238 414 M200 393 L200 430"/>
+          <path d="M164 414 Q151 420 157 430 Q169 438 178 426 M238 414 Q251 420 244 430 Q232 438 222 426"/>
+          <path d="M188 430 H214"/>
+          <!-- person head and hair -->
+          <path class="scene-fill" d="M310 112 Q306 69 349 55 Q395 51 410 91 L405 137 Q395 169 365 176 Q330 170 316 142 Z"/>
+          <path d="M310 106 Q307 68 345 53 Q381 39 408 76 L415 100 Q392 82 373 84 Q347 91 329 111 L315 128"/>
+          <path d="M326 119 Q342 109 355 119 M378 119 Q391 109 401 117"/>
+          <path d="M342 139 Q359 147 378 137"/>
+          <path d="M332 177 L327 199 M389 174 L398 199"/>
+          <!-- hoodie and torso -->
+          <path class="scene-fill" d="M288 194 Q309 177 330 181 L365 199 L397 181 Q427 187 443 210 L465 312 L437 344 L277 344 L268 249 Q267 214 288 194 Z"/>
+          <path d="M330 184 Q345 218 365 229 Q385 216 397 184"/>
+          <path d="M350 229 L344 270 M379 229 L386 270"/>
+          <path d="M365 231 L365 318"/>
+          <!-- seated legs -->
+          <path class="scene-fill" d="M292 326 L365 326 Q385 347 379 375 L365 410 L293 410 Q284 390 291 365 Z"/>
+          <path class="scene-fill" d="M378 327 L434 327 Q456 343 448 372 L430 410 L374 410 Q367 387 378 360 Z"/>
+          <path d="M292 408 Q326 402 365 410 L366 426 L279 426 Q270 420 292 408 Z"/>
+          <path d="M382 408 Q410 401 432 408 L458 424 Q462 434 448 434 L375 427 Z"/>
+          <!-- arms reaching keyboard -->
+          <path class="scene-fill" d="M290 215 Q266 224 255 252 L235 310 Q232 328 249 333 Q264 337 272 320 L302 270"/>
+          <path class="scene-fill" d="M421 211 Q445 218 454 245 L476 301 Q480 319 463 326 Q448 330 439 312 L411 267"/>
+          <path d="M244 319 Q258 324 270 313 M451 315 Q463 320 474 308"/>
+          <!-- desk -->
+          <path d="M112 355 H615 L596 376 H130 Z" class="scene-fill"/>
+          <path d="M144 376 L137 478 M579 376 L587 478"/>
+          <path d="M127 478 H151 M574 478 H599"/>
+          <!-- laptop -->
+          <path class="scene-fill" d="M430 257 L548 257 L566 348 L414 348 Z"/>
+          <path d="M430 257 L548 257 L566 348 L414 348 Z"/>
+          <path d="M405 350 H578 Q585 350 580 358 L398 358 Q391 354 405 350 Z"/>
+          <path d="M461 278 H520 M461 288 H520" class="scene-highlight"/>
+          <!-- keyboard, hands, cup and plant -->
+          <path d="M283 352 L403 352 L393 362 L292 362 Z" class="scene-highlight"/>
+          <path d="M259 336 Q269 329 279 339 L292 350 M438 334 Q448 327 457 338 L468 350"/>
+          <path d="M185 315 H216 L213 352 H188 Z M181 319 H220"/>
+          <path d="M216 324 Q235 320 230 338 Q226 347 214 344"/>
+          <path d="M624 355 H676 L669 377 H631 Z M649 355 Q639 329 621 321 M649 355 Q654 328 673 316 M649 355 Q650 335 650 306"/>
+        </g>
+        <g class="scene-highlight scene-fade">
+          <path d="M326 126 Q340 121 351 127 M378 127 Q391 121 401 126"/>
+          <path d="M348 149 Q363 155 378 147"/>
+          <path d="M316 88 Q343 54 386 68"/>
+          <path d="M444 245 L458 290 M280 249 L263 290"/>
+          <path d="M423 263 L540 263"/>
+          <path d="M119 360 H607"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
 <div class="section-heading"><div><span class="eyebrow">QUICK ACCESS</span><h2>ابدأ من هنا</h2></div><button class="text-button" data-view="all-tools">عرض كل الأدوات ←</button></div><div class="tool-grid" id="featuredTools"></div>
 <div class="section-heading categories-heading"><div><span class="eyebrow">WORKSPACE</span><h2>تصفح حسب التصنيف</h2></div></div><div class="category-grid">
 <button class="category-card" data-category="text"><span class="category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14M8 19h8"/></svg></span><strong>أدوات النصوص</strong><small>تنظيف النصوص ومعالجتها</small><b>←</b></button>
