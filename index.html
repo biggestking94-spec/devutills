@@ -60,10 +60,15 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css?v=1.5.1"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0"><link rel="stylesheet" href="./css/onboarding.css?v=1.1.0">
+<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css?v=1.5.2"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0"><link rel="stylesheet" href="./css/onboarding.css?v=1.1.0">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head><body><div class="app-shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#" aria-label="Devutills الرئيسية"><span class="brand-mark">&lt;/&gt;</span><span>Devutills<small>Developer toolkit</small></span></a>
 <div class="sidebar-label">القائمة الرئيسية</div><nav class="main-nav" aria-label="التنقل الرئيسي">
 <button class="nav-link active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></span> الرئيسية</button><button class="nav-link" data-view="all-tools"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span> جميع الأدوات</button>
+<button class="nav-link" data-view="fordev"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg></span> ForDev Studio</button>
 <button class="nav-link" id="dashboardNav" data-view="dashboard" hidden><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span> لوحة المستخدم</button>
 <button class="nav-link" data-category="text"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14M8 19h8"/></svg></span> أدوات النصوص</button><button class="nav-link" data-category="encoding"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg></span> الترميز والتحويل</button>
 <button class="nav-link" data-category="colors"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span> الألوان والتصميم</button><button class="nav-link" data-category="developer"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-5 6 5 6m8-12 5 6-5 6m-3-14-2 16"/></svg></span> أدوات المطورين</button></nav>
@@ -121,6 +126,10 @@
   </section>
   <div class="dashboard-footer"><span>بياناتك محمية بسياسات قاعدة البيانات.</span><button type="button" id="dashboardRefresh" class="dashboard-ghost">تحديث البيانات</button></div>
 </section>
+<section class="page-view hidden" id="fordevView">
+  <div class="page-intro"><span class="eyebrow">PRO WORKSPACE</span><h1>ForDev Studio</h1><p>أدوات تحويل الأكواد ومحرر ForDev متعدد الملفات.</p></div>
+  <div class="fordev-frame-shell"><iframe id="fordevFrame" title="ForDev Studio" sandbox="allow-scripts allow-downloads allow-modals allow-forms" referrerpolicy="no-referrer"></iframe></div>
+</section>
 <footer class="footer"><span>© 2026 Devutills</span><span>Built for developers <b>✦</b></span></footer></main></div><div class="auth-modal" id="authModal" hidden><section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
 <button class="auth-close" id="authClose" type="button" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
 <div class="auth-brand"><span class="auth-brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m11 9-6 7 6 7M21 9l6 7-6 7M18 6l-4 20"/></svg></span><span>Devutills</span></div>
@@ -146,4 +155,4 @@
     </form>
   </section>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js?v=1.9.1"></script></body></html>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="./js/main.js?v=1.10.0"></script></body></html>
