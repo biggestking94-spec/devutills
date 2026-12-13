@@ -16,7 +16,7 @@ function sameOrigin(req) {
 
 async function requirePro(user) {
   const access = await rpc("devutills_get_entitlements", { p_user_id: user.id });
-  if (!access?.features?.pro_tools) {
+  if (!access?.features?.features?.pro_tools) {
     const error = new Error("هذه الميزة متاحة لمشتركي Pro وBusiness ذوي الاشتراك النشط.");
     error.status = 403;
     throw error;
