@@ -3,7 +3,7 @@ import { $, $$, showToast } from "./modules/dom.js";
 import { getTheme, setTheme } from "./modules/storage.js";
 import { showView, setActiveNavigation, closeSidebar } from "./modules/navigation.js";
 import { bindSearch, filterTools } from "./modules/search.js";
-import { renderTool, categoryName } from "./modules/tools.js?v=1.7.0";
+import { renderTool, categoryName } from "./modules/tools.js?v=1.7.1";
 import { initAuth } from "./modules/auth.js";
 import { initOnboarding } from "./modules/onboarding.js?v=1.1.0";
 import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboard.js?v=1.3.0";
