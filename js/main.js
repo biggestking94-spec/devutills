@@ -55,7 +55,7 @@ async function openTool(id) { const tool = TOOLS.find(item => item.id === id); i
    try {
      const response = await fetch("/api/account/entitlements", { headers: { Authorization: "Bearer " + session.access_token } });
      const access = response.ok ? await response.json() : null;
-     if (!access?.features?.pro_tools) { showToast("هذه الأداة متاحة لمشتركي Pro وBusiness ذوي الاشتراك النشط."); return; }
+     if (!access?.features?.features?.pro_tools) { showToast("هذه الأداة متاحة لمشتركي Pro وBusiness ذوي الاشتراك النشط."); return; }
    } catch { showToast("تعذر التحقق من صلاحية الاشتراك. حاول مرة أخرى."); return; }
  }
  activeTool = tool; $("#activeToolIcon").innerHTML = iconSvg(tool.category); $("#activeToolTitle").textContent = tool.name; $("#activeToolDescription").textContent = tool.description; $("#activeToolCategory").textContent = categoryName(tool.category); renderTool(tool); $("#currentSection").textContent = tool.name; showView("toolView"); closeSidebar(); }
