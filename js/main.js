@@ -59,8 +59,67 @@ async function openTool(id) { const tool = TOOLS.find(item => item.id === id); i
    } catch { showToast("تعذر التحقق من صلاحية الاشتراك. حاول مرة أخرى."); return; }
  }
  activeTool = tool; $("#activeToolIcon").innerHTML = iconSvg(tool.category); $("#activeToolTitle").textContent = tool.name; $("#activeToolDescription").textContent = tool.description; $("#activeToolCategory").textContent = categoryName(tool.category); renderTool(tool); $("#currentSection").textContent = tool.name; showView("toolView"); closeSidebar(); }
+
+async function openForDevStudio() {
+ const { data: { session } } = await (await import("./modules/supabase.js")).supabase.auth.getSession();
+ if (!session) { showToast("سجّل الدخول أولاً للوصول إلى ForDev Studio."); $("#authOpen").click(); return; }
+ try {
+  const response = await fetch("/api/account/entitlements", { headers: { Authorization: "Bearer " + session.access_token } });
+  const access = response.ok ? await response.json() : null;
+  if (!access?.features?.features?.pro_tools) { showToast("ForDev Studio والمحرر متاحان لمشتركي Pro وBusiness ذوي الاشتراك النشط."); return; }
+  const frame = $("#fordevFrame");
+  if (frame && !frame.src) frame.src = "/fordev/index.html";
+  $("#currentSection").textContent = "ForDev Studio";
+  showView("fordevView");
+  setActiveNavigation("fordev");
+  closeSidebar();
+ } catch { showToast("تعذر التحقق من صلاحية الاشتراك. حاول مرة أخرى."); }
+}
+function initForDevBridge() {
+ const frame = $("#fordevFrame");
+ if (!frame) return;
+ frame.addEventListener("load", () => {
+  let saved = null;
+  try { saved = localStorage.getItem("fordev_studio_pro_editor_v1"); } catch {}
+  frame.contentWindow?.postMessage({ type: "fordev:storage-init", value: saved }, "*");
+ });
+ window.addEventListener("message", async (event) => {
+  if (event.source !== frame.contentWindow || event.origin !== "null") return;
+  const msg = event.data || {};
+  if (msg.type === "fordev:storage-save") {
+   if (msg.key !== "fordev_studio_pro_editor_v1" || typeof msg.value !== "string" || msg.value.length > 1200000) return;
+   try { localStorage.setItem(msg.key, msg.value); } catch {}
+   return;
+  }
+  if (msg.type !== "fordev:run" || typeof msg.requestId !== "string") return;
+  const reply = (payload) => frame.contentWindow?.postMessage({ type: "fordev:run-result", requestId: msg.requestId, ...payload }, "*");
+  const ext = String(msg.ext || "").toLowerCase();
+  const compilers = { js:"nodejs-24", mjs:"nodejs-24", py:"python-3.14", php:"php-8.5", java:"openjdk-25", cpp:"g++-15", cc:"g++-15", c:"gcc-15", cs:"dotnet-csharp-10", ts:"typescript-deno", go:"go-1.26", rs:"rust-1.93", rb:"ruby-4.0", swift:"swift-6.4", kt:"kotlin-2.4", sql:"sqlite-3" };
+  if (!compilers[ext] || typeof msg.code !== "string" || msg.code.length > 100000 || typeof msg.stdin !== "string" || msg.stdin.length > 65536) {
+   reply({ ok:false, data:{ error:"INVALID_REQUEST", message:"امتداد أو حجم كود غير مدعوم." } }); return;
+  }
+  try {
+   const { data: { session } } = await (await import("./modules/supabase.js")).supabase.auth.getSession();
+   if (!session) { reply({ ok:false, data:{ error:"AUTH_REQUIRED", message:"سجّل الدخول مجدداً." } }); return; }
+   const response = await fetch("/api/fordev/run", {
+    method:"POST", headers:{ "Content-Type":"application/json", Authorization:"Bearer "+session.access_token },
+    body:JSON.stringify({ compiler:compilers[ext], code:msg.code, input:msg.stdin })
+   });
+   const data = await response.json().catch(()=>({}));
+   if (!response.ok) { reply({ ok:false, data }); return; }
+   const result = data.execution || {};
+   const pick = (...values) => values.find(v => typeof v === "string" && v.trim()) || "";
+   const compile = pick(result.compile_output, result.compile_stderr, result.compileStderr, result.compile?.stderr);
+   const stdout = pick(result.stdout, result.output, result.result, result.run?.stdout);
+   const stderr = pick(result.stderr, result.run?.stderr, result.error);
+   const output = [compile, stdout, stderr].filter(Boolean).join("\n").trim() || JSON.stringify(result, null, 2);
+   const exitCode = Number(result.exit_code ?? result.exitCode ?? result.run?.code ?? 0);
+   reply({ ok:true, data:{ output, isError:Boolean(compile || stderr || exitCode !== 0), status:exitCode ? "Exit "+exitCode : "OK", usage:data.usage } });
+  } catch (error) { reply({ ok:false, data:{ error:"RUN_FAILED", message:error.message || "تعذر تشغيل الكود." } }); }
+ });
+}
 function openTools(category = "all") { activeCategory = category; searchQuery = ""; $("#globalSearch").value = ""; $("#toolsTitle").textContent = category === "all" ? "جميع الأدوات" : CATEGORIES[category]; $("#toolsDescription").textContent = category === "all" ? "اختر الأداة المناسبة لمهمتك وابدأ العمل مباشرة." : `استكشف أدوات ${CATEGORIES[category]}.`; $("#currentSection").textContent = category === "all" ? "جميع الأدوات" : CATEGORIES[category]; renderAllTools(); showView("toolsView"); setActiveNavigation("all-tools", category === "all" ? null : category); closeSidebar(); }
-function initNavigation() { $$("[data-view]").forEach(button => button.addEventListener("click", () => { const view = button.dataset.view; if (view === "all-tools") openTools("all"); else if (view === "dashboard") openDashboard(); else { showView("homeView"); $("#currentSection").textContent = "الرئيسية"; setActiveNavigation("home"); closeSidebar(); } })); $$("[data-category]").forEach(button => button.addEventListener("click", () => openTools(button.dataset.category))); $$(".filter-chip").forEach(chip => chip.addEventListener("click", () => { activeCategory = chip.dataset.filter; renderAllTools(); })); $("#backToTools").addEventListener("click", () => openTools("all")); const menuButton = $("#menuToggle"); const sidebar = $("#sidebar"); menuButton.setAttribute("aria-expanded", "false"); menuButton.addEventListener("click", () => { const isOpen = sidebar.classList.toggle("open"); menuButton.setAttribute("aria-expanded", String(isOpen)); menuButton.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة"); }); document.addEventListener("click", event => { if (sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menuButton.contains(event.target)) { sidebar.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "فتح القائمة"); } }); document.addEventListener("keydown", event => { if (event.key === "Escape") { sidebar.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "فتح القائمة"); } }); }
+function initNavigation() { $$("[data-view]").forEach(button => button.addEventListener("click", () => { const view = button.dataset.view; if (view === "all-tools") openTools("all"); else if (view === "fordev") openForDevStudio(); else if (view === "dashboard") openDashboard(); else { showView("homeView"); $("#currentSection").textContent = "الرئيسية"; setActiveNavigation("home"); closeSidebar(); } })); $$("[data-category]").forEach(button => button.addEventListener("click", () => openTools(button.dataset.category))); $$(".filter-chip").forEach(chip => chip.addEventListener("click", () => { activeCategory = chip.dataset.filter; renderAllTools(); })); $("#backToTools").addEventListener("click", () => openTools("all")); const menuButton = $("#menuToggle"); const sidebar = $("#sidebar"); menuButton.setAttribute("aria-expanded", "false"); menuButton.addEventListener("click", () => { const isOpen = sidebar.classList.toggle("open"); menuButton.setAttribute("aria-expanded", String(isOpen)); menuButton.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة"); }); document.addEventListener("click", event => { if (sidebar.classList.contains("open") && !sidebar.contains(event.target) && !menuButton.contains(event.target)) { sidebar.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "فتح القائمة"); } }); document.addEventListener("keydown", event => { if (event.key === "Escape") { sidebar.classList.remove("open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.setAttribute("aria-label", "فتح القائمة"); } }); }
 function initTheme() { setTheme(getTheme()); $("#themeToggle").addEventListener("click", () => { const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; setTheme(next); showToast(next === "light" ? "تم تفعيل الوضع الفاتح." : "تم تفعيل الوضع الداكن."); }); }
-function init() { renderHome(); initNavigation(); initTheme(); initAuth(); initOnboarding(); window.addEventListener("devutills:auth-state", event => loadUserProfession(event.detail?.user || null)); window.addEventListener("devutills:profession-changed", event => { userProfessions = Array.isArray(event.detail?.professions) ? event.detail.professions : (event.detail?.profession ? [event.detail.profession] : []); renderHome(); if (!$("#toolsView").classList.contains("hidden")) renderAllTools(); }); initDashboard(); $("#saveToolProject").addEventListener("click", () => saveToolProject(activeTool, $("#toolPanel"))); window.addEventListener("devutills:open-project", event => { const project = event.detail?.project; const content = project?.content && typeof project.content === "object" ? project.content : {}; const tool = TOOLS.find(item => item.id === content.toolId); if (!tool) { showToast("هذا المشروع لا يحتوي على حالة أداة قابلة للاستعادة."); return; } openTool(tool.id); $("#toolProjectName").value = project.name || ""; const fields = content.fields && typeof content.fields === "object" ? content.fields : {}; requestAnimationFrame(() => { let restored = 0; Object.entries(fields).forEach(([id, state]) => { const node = document.getElementById(id); if (!node || !$("#toolPanel").contains(node)) return; if (node.type === "checkbox" || node.type === "radio") node.checked = Boolean(state.checked); else if ("value" in node) node.value = state.value ?? ""; restored++; }); $("#toolProjectFeedback").textContent = restored ? `تم استعادة ${restored} حقل من المشروع.` : "هذا المشروع لا يحتوي على مدخلات محفوظة."; showToast(restored ? "تم فتح المشروع واستعادة بيانات الأداة." : "تم فتح المشروع، لكن لم توجد مدخلات محفوظة."); }); }); bindSearch(query => { searchQuery = query; if (!$("#toolsView").classList.contains("hidden")) renderAllTools(); else openTools("all"); searchQuery = query; renderAllTools(); }); }
+function init() { renderHome(); initNavigation(); initTheme(); initAuth(); initOnboarding(); window.addEventListener("devutills:auth-state", event => loadUserProfession(event.detail?.user || null)); window.addEventListener("devutills:profession-changed", event => { userProfessions = Array.isArray(event.detail?.professions) ? event.detail.professions : (event.detail?.profession ? [event.detail.profession] : []); renderHome(); if (!$("#toolsView").classList.contains("hidden")) renderAllTools(); }); initDashboard(); initForDevBridge(); $("#saveToolProject").addEventListener("click", () => saveToolProject(activeTool, $("#toolPanel"))); window.addEventListener("devutills:open-project", event => { const project = event.detail?.project; const content = project?.content && typeof project.content === "object" ? project.content : {}; const tool = TOOLS.find(item => item.id === content.toolId); if (!tool) { showToast("هذا المشروع لا يحتوي على حالة أداة قابلة للاستعادة."); return; } openTool(tool.id); $("#toolProjectName").value = project.name || ""; const fields = content.fields && typeof content.fields === "object" ? content.fields : {}; requestAnimationFrame(() => { let restored = 0; Object.entries(fields).forEach(([id, state]) => { const node = document.getElementById(id); if (!node || !$("#toolPanel").contains(node)) return; if (node.type === "checkbox" || node.type === "radio") node.checked = Boolean(state.checked); else if ("value" in node) node.value = state.value ?? ""; restored++; }); $("#toolProjectFeedback").textContent = restored ? `تم استعادة ${restored} حقل من المشروع.` : "هذا المشروع لا يحتوي على مدخلات محفوظة."; showToast(restored ? "تم فتح المشروع واستعادة بيانات الأداة." : "تم فتح المشروع، لكن لم توجد مدخلات محفوظة."); }); }); bindSearch(query => { searchQuery = query; if (!$("#toolsView").classList.contains("hidden")) renderAllTools(); else openTools("all"); searchQuery = query; renderAllTools(); }); }
 init();
