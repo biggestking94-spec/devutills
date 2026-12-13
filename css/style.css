@@ -65,11 +65,3 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",sans-se
 .profession-profile-options input{width:16px;height:16px;accent-color:var(--accent)}
 @media(max-width:520px){.profession-profile-options{grid-template-columns:1fr}}
 
-
-/* ForDev appears as a normal item in the Devutills tool workspace. */
-.fordev-tool-embed{display:grid;gap:14px;min-height:760px}
-.fordev-tool-embed__intro{padding:12px 14px;border:1px solid var(--border-color,rgba(148,163,184,.2));border-radius:12px;background:var(--surface)}
-.fordev-tool-embed__intro span{font-size:.72rem;letter-spacing:.12em;font-weight:800;color:var(--accent)}
-.fordev-tool-embed__intro p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
-.fordev-tool-embed iframe{display:block;width:100%;height:clamp(760px,82vh,1100px);border:1px solid var(--border-color,rgba(148,163,184,.2));border-radius:14px;background:#080e1a}
-@media(max-width:700px){.fordev-tool-embed{min-height:700px}.fordev-tool-embed iframe{height:82vh;min-height:700px;border-radius:10px}}
