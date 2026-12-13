@@ -17,7 +17,7 @@ export default {
     if(children.length===1&&children[0].nodeType===3){lines.push((minify?"":pad)+open+children[0].nodeValue.trim()+"</"+tag+">");return;}
     lines.push((minify?"":pad)+open);children.forEach(n=>walk(n,depth+1));lines.push((minify?"":pad)+"</"+tag+">");
    }
-   [...doc.body.childNodes].forEach(n=>walk(n,0));return minify?lines.join(""):lines.join("\n");
+   walk(doc.documentElement,0);const doctype=/^\\s*<!doctype\\b/i.test(source)?"<!DOCTYPE html>"+(minify?"":"\\n"):"";return doctype+(minify?lines.join(""):lines.join("\n"));
   }
   function cssFormat(source,minify=false){
    const clean=source.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s+/g," ").trim();
