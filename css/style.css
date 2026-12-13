@@ -90,4 +90,4 @@ body:not(.app-ready) .app-shell{visibility:hidden}
 .app-loader[hidden]{display:none}.skeleton{border-radius:12px;background:linear-gradient(90deg,var(--surface-2) 20%,var(--surface-3) 38%,var(--surface-2) 58%);background-size:200% 100%;animation:skeleton-shimmer 1.35s ease-in-out infinite}
 .skeleton-top{height:58px}.skeleton-hero{height:190px;margin-top:14px}.skeleton-row{height:120px}.skeleton-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skeleton-card{height:145px}
 @keyframes skeleton-shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
-@media(max-width:650px){.skeleton-cards{grid-template-columns:1fr 1fr}.skeleton-hero{height:160px}#platformAskForm button{width:100%}}
+@media(max-width:650px){.skeleton-cards{grid-template-columns:1fr 1fr}.skeleton-hero{height:160px}}
