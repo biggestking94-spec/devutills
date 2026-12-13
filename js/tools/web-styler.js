@@ -30,8 +30,8 @@ $("#openStylePreview").addEventListener("click",()=>{
  const token=crypto.randomUUID(),key="devutills:preview:"+token;
  try{localStorage.setItem(key,JSON.stringify({type:"html",html:styled,css:cssResult,title:"معاينة ونتيجة منسق الويب"}));}
  catch{$("#stylerStatus").textContent="تعذر تجهيز المعاينة؛ قد تكون مساحة التخزين ممتلئة.";return;}
- const w=window.open("/preview.html?token="+encodeURIComponent(token),"_blank","noopener");
+ const w=window.open("/preview.html?token="+encodeURIComponent(token),"_blank");
  if(!w){localStorage.removeItem(key);$("#stylerStatus").textContent="اسمح بالنوافذ المنبثقة لفتح صفحة النتيجة.";}
- else $("#stylerStatus").textContent="تم فتح صفحة المعاينة والنتيجة.";
+ else {w.opener=null;$("#stylerStatus").textContent="تم فتح صفحة المعاينة والنتيجة."; }
 });
 }};
