@@ -1,0 +1,81 @@
+/* Devutills Hybrid Motion System
+   Restrained SaaS motion + subtle futuristic glow + layered glass surfaces. */
+:root{
+  --motion-fast:160ms;
+  --motion-medium:260ms;
+  --motion-slow:520ms;
+  --motion-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth}
+body{isolation:isolate}
+.app-shell{animation:hybrid-shell-in 520ms var(--motion-ease) both}
+.page-view:not(.hidden){animation:hybrid-page-in 360ms var(--motion-ease) both}
+.hero,.page-intro,.dashboard-heading{position:relative}
+.hero{isolation:isolate;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:340px;height:340px;inset-inline-end:4%;top:-42%;
+  background:radial-gradient(circle,rgba(56,189,248,.15),rgba(129,140,248,.09) 42%,transparent 72%);
+  filter:blur(12px);animation:hybrid-glow-drift 12s ease-in-out infinite alternate;
+}
+.hero-art .orbit{animation:hybrid-orbit 24s linear infinite}
+.hero-art .orbit-two{animation-direction:reverse;animation-duration:30s}
+.code-card{animation:hybrid-float 6s ease-in-out infinite}
+.floating-tag{animation:hybrid-float 5s ease-in-out infinite}
+.floating-tag.tag-two{animation-delay:-2.2s}
+.tool-card,.category-card,.dashboard-panel,.dashboard-stat,.seo-content,.tool-panel{
+  transition:transform var(--motion-medium) var(--motion-ease),
+    border-color var(--motion-medium) ease,
+    box-shadow var(--motion-medium) ease,
+    background-color var(--motion-medium) ease;
+}
+.tool-card,.category-card{transform:translateY(0);will-change:transform}
+.tool-card:hover,.category-card:hover{
+  transform:translateY(-5px);
+  border-color:color-mix(in srgb,var(--accent) 48%,var(--border));
+  box-shadow:0 14px 34px rgba(15,23,42,.12),0 0 22px color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.tool-card:active,.category-card:active{transform:translateY(-1px) scale(.99)}
+.tool-card .tool-icon,.category-card .category-icon{
+  transition:transform var(--motion-medium) var(--motion-ease),color var(--motion-medium) ease;
+}
+.tool-card:hover .tool-icon,.category-card:hover .category-icon{transform:translateY(-2px) scale(1.06);color:var(--accent)}
+.tool-grid>.tool-card{animation:hybrid-card-in 420ms var(--motion-ease) both}
+.tool-grid>.tool-card:nth-child(2){animation-delay:35ms}
+.tool-grid>.tool-card:nth-child(3){animation-delay:70ms}
+.tool-grid>.tool-card:nth-child(4){animation-delay:105ms}
+.tool-grid>.tool-card:nth-child(5){animation-delay:140ms}
+.tool-grid>.tool-card:nth-child(6){animation-delay:175ms}
+.category-card{backdrop-filter:blur(10px)}
+.nav-link,.filter-chip,.icon-button,.primary-button,.dashboard-primary,.auth-open,.text-button,.back-link{
+  transition:color var(--motion-fast) ease,background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) ease;
+}
+.nav-link:hover{transform:translateX(-3px)}
+[dir="ltr"] .nav-link:hover{transform:translateX(3px)}
+.primary-button:hover,.dashboard-primary:hover,.auth-open:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 20%,transparent)}
+.primary-button:active,.dashboard-primary:active,.auth-open:active{transform:translateY(0) scale(.985)}
+.icon-button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.filter-chip:hover{transform:translateY(-1px)}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+input,textarea,select{transition:border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+.sidebar{transition:transform 280ms var(--motion-ease),box-shadow 280ms ease}
+.auth-modal:not([hidden]){animation:hybrid-fade-in 180ms ease both}
+.auth-card{animation:hybrid-modal-in 260ms var(--motion-ease) both}
+.app-loader .skeleton{background-size:220% 100%;animation:skeleton-shimmer 1.45s ease-in-out infinite}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@keyframes hybrid-shell-in{from{opacity:0}to{opacity:1}}
+@keyframes hybrid-page-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hybrid-card-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hybrid-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes hybrid-modal-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hybrid-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes hybrid-glow-drift{from{transform:translate3d(-12px,0,0) scale(.92)}to{transform:translate3d(18px,18px,0) scale(1.12)}}
+@keyframes hybrid-orbit{to{transform:rotate(360deg)}}
+@media(hover:none){.tool-card:hover,.category-card:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
