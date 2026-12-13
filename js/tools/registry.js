@@ -15,7 +15,10 @@ import webBundler from "./web-bundler.js";
 import webStyler from "./web-styler.js";
 import currencyConverter from "./currency-converter.js";
 import codeTranslator from "./code-translator.js";
-import fordevStudio from "./fordev-studio.js";
+import codeFormatter from "./code-formatter.js";
+import webUiConverter from "./web-ui-converter.js";
+import pythonAppConfig from "./python-app-config.js";
+import pwaGenerator from "./pwa-generator.js";
 export const TOOL_MODULES = {
   "word-counter": wordCounter, "case-converter": caseConverter, "remove-spaces": removeSpaces,
   "base64": base64, "url-encoder": urlEncoder, "json-formatter": jsonFormatter,
@@ -26,5 +29,9 @@ export const TOOL_MODULES = {
   "web-styler": webStyler,
   "currency-converter": currencyConverter,
   "code-translator": codeTranslator,
-  "fordev-studio": fordevStudio
+  "code-translator": codeTranslator,
+  "code-formatter": codeFormatter,
+  "web-ui-converter": webUiConverter,
+  "python-app-config": pythonAppConfig,
+  "pwa-generator": pwaGenerator
 };
