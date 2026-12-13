@@ -29,7 +29,6 @@ export const TOOL_MODULES = {
   "web-styler": webStyler,
   "currency-converter": currencyConverter,
   "code-translator": codeTranslator,
-  "code-translator": codeTranslator,
   "code-formatter": codeFormatter,
   "web-ui-converter": webUiConverter,
   "python-app-config": pythonAppConfig,
