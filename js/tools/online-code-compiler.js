@@ -1,153 +1,24 @@
 import { supabase } from "../modules/supabase.js";
-
-const LANGUAGES = [
-  ["javascript", "JavaScript (Node.js 24)", "nodejs-24"],
-  ["python", "Python 3.14", "python-3.14"],
-  ["cpp", "C++ (G++ 15)", "g++-15"],
-  ["java", "Java (OpenJDK 25)", "openjdk-25"],
-  ["c", "C (GCC 15)", "gcc-15"],
-  ["php", "PHP 8.5", "php-8.5"],
-  ["go", "Go 1.26", "go-1.26"],
-  ["ruby", "Ruby 4.0", "ruby-4.0"],
-  ["rust", "Rust 1.93", "rust-1.93"],
-  ["csharp", "C# (.NET 10)", "dotnet-csharp-10"],
-  ["swift", "Swift 6.4", "swift-6.4"],
-  ["typescript", "TypeScript (Deno)", "typescript-deno"],
-  ["kotlin", "Kotlin 2.4", "kotlin-2.4"],
-  ["sql", "SQL (SQLite 3)", "sqlite-3"]
-];
-
-const STARTERS = {
-  javascript: 'console.log("Hello, Devutills!");',
-  python: 'print("Hello, Devutills!")',
-  cpp: '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hello, Devutills!" << endl;\n    return 0;\n}',
-  java: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, Devutills!");\n    }\n}',
-  c: '#include <stdio.h>\n\nint main(void) {\n    printf("Hello, Devutills!\\n");\n    return 0;\n}',
-  php: '<?php\necho "Hello, Devutills!";',
-  go: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, Devutills!")\n}',
-  ruby: 'puts "Hello, Devutills!"',
-  rust: 'fn main() {\n    println!("Hello, Devutills!");\n}',
-  csharp: 'Console.WriteLine("Hello, Devutills!");',
-  swift: 'print("Hello, Devutills!")',
-  typescript: 'const message: string = "Hello, Devutills!";\nconsole.log(message);',
-  kotlin: 'fun main() {\n    println("Hello, Devutills!")\n}',
-  sql: "CREATE TABLE demo (id INTEGER, name TEXT);\nINSERT INTO demo VALUES (1, 'Devutills');\nSELECT * FROM demo;"
-};
-
-export default {
-  id: "online-code-compiler",
-  mount({ root, copy }) {
-    root.innerHTML = `
-      <div class="compiler-toolbar">
-        <label class="compiler-control">لغة البرمجة
-          <select class="tool-input compiler-language" id="compilerLanguage">
-            ${LANGUAGES.map(([key, label]) => `<option value="${key}">${label}</option>`).join("")}
-          </select>
-        </label>
-        <span class="compiler-provider">Powered by OnlineCompiler.io</span>
-      </div>
-      <label class="field-label" for="compilerCode">محرر الكود</label>
-      <textarea class="tool-textarea compiler-editor" id="compilerCode" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off">${STARTERS.javascript}</textarea>
-      <label class="field-label compiler-input-label" for="compilerStdin">مدخلات البرنامج (اختياري)</label>
-      <textarea class="tool-textarea compiler-stdin" id="compilerStdin" dir="ltr" spellcheck="false" placeholder="اكتب المدخلات هنا..."></textarea>
-      <div class="tool-actions compiler-actions">
-        <button class="action-button" id="compilerRun" type="button">▶ تشغيل الكود</button>
-        <button class="secondary-button" id="compilerClear" type="button">مسح الكود</button>
-        <button class="secondary-button" id="compilerCopy" type="button">نسخ الكود</button>
-      </div>
-      <div class="compiler-result-wrap">
-        <div class="compiler-result-head"><strong>نتيجة التنفيذ</strong><span id="compilerStatus">جاهز للتشغيل</span></div>
-        <pre class="compiler-output" id="compilerOutput" dir="ltr">ستظهر نتيجة التنفيذ هنا...</pre>
-        <div class="compiler-metrics" id="compilerMetrics"></div>
-      </div>
-      <p class="helper-text">يتم تشغيل الكود داخل بيئة معزولة. كل محاولة تشغيل مقبولة تحتسب من حد الاستخدام الشهري، بما في ذلك أخطاء الكود.</p>`;
-    const language = root.querySelector("#compilerLanguage");
-    const code = root.querySelector("#compilerCode");
-    const stdin = root.querySelector("#compilerStdin");
-    const runButton = root.querySelector("#compilerRun");
-    const output = root.querySelector("#compilerOutput");
-    const status = root.querySelector("#compilerStatus");
-    const metrics = root.querySelector("#compilerMetrics");
-
-    language.addEventListener("change", () => {
-      code.value = STARTERS[language.value] || "";
-      output.textContent = "تم تحميل مثال اللغة المختارة. اضغط تشغيل لبدء التنفيذ.";
-      status.textContent = "جاهز للتشغيل";
-      metrics.textContent = "";
-    });
-
-    runButton.addEventListener("click", async () => {
-      const source = code.value;
-      if (!source.trim()) {
-        status.textContent = "أدخل كوداً أولاً";
-        output.textContent = "لا يمكن تشغيل كود فارغ.";
-        return;
-      }
-      if (new TextEncoder().encode(source).length > 100000) {
-        status.textContent = "حجم الكود كبير";
-        output.textContent = "الحد الأقصى لحجم الكود هو 100 KB.";
-        return;
-      }
-      const selected = LANGUAGES.find(item => item[0] === language.value);
-      runButton.disabled = true;
-      runButton.textContent = "جارٍ التشغيل...";
-      status.textContent = "جارٍ إرسال الكود إلى بيئة التنفيذ";
-      output.textContent = "يرجى الانتظار...";
-      metrics.textContent = "";
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session?.access_token) throw new Error("AUTH_REQUIRED");
-        const response = await fetch("/api/code/run", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + session.access_token
-          },
-          body: JSON.stringify({
-            compiler: selected[2],
-            code: source,
-            input: stdin.value
-          })
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          if (response.status === 429) {
-            const remaining = result.limit != null ? ` الحد: ${result.limit}، المستخدم: ${result.used}.` : "";
-            throw new Error("USAGE_LIMIT_REACHED" + remaining);
-          }
-          throw new Error(result.message || result.error || "تعذر تنفيذ الكود.");
-        }
-        const execution = result.execution || {};
-        const hasError = execution.status !== "success" || Number(execution.exit_code) !== 0;
-        output.textContent = [execution.output, execution.error ? "stderr:\n" + execution.error : ""].filter(Boolean).join("\n") || (hasError ? "انتهى التنفيذ مع خطأ دون مخرجات." : "تم التنفيذ بنجاح دون مخرجات.");
-        status.textContent = hasError ? "انتهى التنفيذ مع خطأ" : "اكتمل التنفيذ بنجاح";
-        metrics.textContent = [
-          execution.time ? "وقت التنفيذ: " + execution.time + "s" : "",
-          execution.memory ? "الذاكرة: " + execution.memory + " KB" : "",
-          execution.exit_code != null ? "Exit code: " + execution.exit_code : "",
-          result.usage?.remaining != null ? "المتبقي هذا الشهر: " + result.usage.remaining : ""
-        ].filter(Boolean).join(" · ");
-      } catch (error) {
-        const message = error.message === "AUTH_REQUIRED"
-          ? "سجّل الدخول أولاً لاستخدام مشغل الأكواد."
-          : error.message.startsWith("USAGE_LIMIT_REACHED")
-            ? "وصلت إلى حد تشغيل الأكواد في خطتك." + error.message.replace("USAGE_LIMIT_REACHED", "")
-            : error.message;
-        status.textContent = "تعذر إكمال الطلب";
-        output.textContent = message;
-      } finally {
-        runButton.disabled = false;
-        runButton.textContent = "▶ تشغيل الكود";
-      }
-    });
-
-    root.querySelector("#compilerClear").addEventListener("click", () => {
-      code.value = "";
-      stdin.value = "";
-      output.textContent = "تم مسح المحرر.";
-      status.textContent = "جاهز للتشغيل";
-      metrics.textContent = "";
-    });
-    root.querySelector("#compilerCopy").addEventListener("click", () => copy(code.value));
-  }
-};
+const LANGUAGES=[["javascript","JavaScript","nodejs-24"],["python","Python","python-3.14"],["cpp","C++","g++-15"],["java","Java","openjdk-25"],["c","C","gcc-15"],["php","PHP","php-8.5"],["go","Go","go-1.26"],["ruby","Ruby","ruby-4.0"],["rust","Rust","rust-1.93"],["csharp","C#","dotnet-csharp-10"],["swift","Swift","swift-6.4"],["typescript","TypeScript","typescript-deno"],["kotlin","Kotlin","kotlin-2.4"],["sql","SQL","sqlite-3"]];
+const STARTERS={javascript:'console.log("Hello, Devutills!");',python:'print("Hello, Devutills!")',cpp:'#include <iostream>\nint main(){std::cout << "Hello, Devutills!";}',java:'public class Main { public static void main(String[] args){System.out.println("Hello, Devutills!");}}',c:'#include <stdio.h>\nint main(){printf("Hello, Devutills!");}',php:'<?php echo "Hello, Devutills!";',go:'package main\nimport "fmt"\nfunc main(){fmt.Println("Hello, Devutills!")}',ruby:'puts "Hello, Devutills!"',rust:'fn main(){println!("Hello, Devutills!");}',csharp:'Console.WriteLine("Hello, Devutills!");',swift:'print("Hello, Devutills!")',typescript:'console.log("Hello, Devutills!");',kotlin:'fun main(){println("Hello, Devutills!")}',sql:"SELECT 'Hello, Devutills!' AS message;"};
+const KEY="devutills_ide_project_v2";
+function preview(payload){const token=crypto.randomUUID();localStorage.setItem("devutills:preview:"+token,JSON.stringify(payload));const w=window.open("/preview.html?token="+token,"_blank");if(!w)localStorage.removeItem("devutills:preview:"+token);return !!w;}
+export default {id:"online-code-compiler",mount({root,copy}){
+ let files=[{name:"index.html",lang:"html",code:'<!doctype html>\n<html><head><meta charset="utf-8"><title>My App</title></head><body><h1>Hello Devutills</h1></body></html>'},{name:"style.css",lang:"css",code:"body { font-family: sans-serif; padding: 2rem; }"},{name:"main.js",lang:"javascript",code:STARTERS.javascript}],active=0,view=null,cm=null;
+ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s?.files?.length){files=s.files;active=s.active||0;}}catch{}
+ root.innerHTML=`<div class="ide-shell"><div class="ide-top"><b>Devutills Code Studio</b><div><button class="secondary-button" id="ideNew">+ ملف</button><button class="secondary-button" id="ideSave">حفظ</button></div></div><div class="ide-tabs" id="ideTabs"></div><div class="ide-editor-wrap"><div class="ide-gutter" id="ideGutter">1</div><div id="ideEditor" class="ide-editor-host"></div></div><div class="ide-bottom"><label>لغة التنفيذ<select id="ideLanguage" class="tool-input">${LANGUAGES.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join("")}</select></label><label>مدخلات البرنامج<textarea id="ideStdin" class="tool-textarea" dir="ltr" placeholder="stdin"></textarea></label><div class="ide-actions"><button class="action-button" id="ideRun">▶ تشغيل</button><button class="secondary-button" id="idePreview">معاينة الويب</button><button class="secondary-button" id="ideCopy">نسخ الملف</button></div></div><p class="helper-text" id="ideStatus">محرر متعدد الملفات مع تلوين الصياغة ومعاينة مستقلة.</p></div>`;
+ const $=s=>root.querySelector(s),host=$("#ideEditor"),gutter=$("#ideGutter"),status=$("#ideStatus");
+ function save(){if(view)files[active].code=view.state.doc.toString();localStorage.setItem(KEY,JSON.stringify({files,active}));}
+ function lines(){gutter.textContent=Array.from({length:Math.max(1,(view?.state.doc.toString()||"").split("\n").length)},(_,i)=>i+1).join("\n");}
+ function tabs(){const n=$("#ideTabs");n.innerHTML=files.map((f,i)=>`<button class="ide-tab ${i===active?"active":""}" data-i="${i}">${f.name}</button>`).join("");n.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{save();active=+b.dataset.i;load();tabs();});}
+ function load(){if(view){view.dispatch({changes:{from:0,to:view.state.doc.length,insert:files[active].code}});}else host.textContent=files[active].code;$("#ideLanguage").value=files[active].lang==="html"||files[active].lang==="css"?"javascript":files[active].lang;lines();}
+ async function editor(){try{const [cm,js,html,css,py]=await Promise.all([import("https://esm.sh/codemirror@6.0.1"),import("https://esm.sh/@codemirror/lang-javascript@6.2.2"),import("https://esm.sh/@codemirror/lang-html@6.4.9"),import("https://esm.sh/@codemirror/lang-css@6.3.1"),import("https://esm.sh/@codemirror/lang-python@6.1.6")]);const ext=lang=>lang==="html"?html.html():lang==="css"?css.css():lang==="python"?py.python():js.javascript({typescript:lang==="typescript"});view=new cm.EditorView({doc:files[active].code,extensions:[cm.basicSetup,ext(files[active].lang),cm.EditorView.updateListener.of(u=>{if(u.docChanged){files[active].code=u.state.doc.toString();lines();localStorage.setItem(KEY,JSON.stringify({files,active}));}})],parent:host});status.textContent="CodeMirror جاهز. تلوين الصياغة وتحرير متعدد الملفات مفعّلان.";}catch(e){const ta=document.createElement("textarea");ta.className="tool-textarea";ta.spellcheck=false;ta.dir="ltr";ta.value=files[active].code;host.replaceChildren(ta);ta.oninput=()=>{files[active].code=ta.value;localStorage.setItem(KEY,JSON.stringify({files,active}));};status.textContent="تعذر تحميل CodeMirror؛ يعمل المحرر النصي الاحتياطي.";}}
+ function webHtml(){const html=files.find(f=>f.lang==="html")?.code||files[0].code,css=files.filter(f=>f.lang==="css").map(f=>f.code).join("\n"),js=files.filter(f=>f.lang==="javascript").map(f=>f.code).join("\n");let out=html;if(css)out=out.includes("</head>")?out.replace("</head>","<style>"+css.replace(/<\/style/gi,"")+"</style></head>"):"<style>"+css+"</style>"+out;if(js)out=out.includes("</body>")?out.replace("</body>","<script>"+js.replace(/<\/script/gi,"")+"</script></body>"):out+"<script>"+js+"</script>";return out;}
+ $("#ideNew").onclick=()=>{const name=prompt("اسم الملف، مثال: script.py");if(!name)return;const ext=name.split(".").pop().toLowerCase(),map={html:"html",htm:"html",css:"css",js:"javascript",ts:"typescript",py:"python"};save();files.push({name:name.slice(0,80),lang:map[ext]||"javascript",code:""});active=files.length-1;tabs();load();};
+ $("#ideSave").onclick=()=>{save();status.textContent="تم حفظ ملفات المشروع على هذا الجهاز.";};
+ $("#ideCopy").onclick=()=>copy(view?view.state.doc.toString():files[active].code);
+ $("#idePreview").onclick=()=>{save();if(!preview({type:"html",html:webHtml(),title:"معاينة مشروع الويب"}))status.textContent="اسمح بالنوافذ المنبثقة لفتح المعاينة."};
+ $("#ideLanguage").onchange=e=>{const lang=e.target.value;files[active].lang=lang;files[active].name=files[active].name.replace(/\.[^.]+$/,"")+"."+({javascript:"js",typescript:"ts",python:"py",cpp:"cpp",java:"java",c:"c",php:"php",go:"go",ruby:"rb",rust:"rs",csharp:"cs",swift:"swift",kotlin:"kt",sql:"sql"}[lang]||"txt");tabs();};
+ $("#ideRun").onclick=async()=>{save();const file=files[active],isWeb=["html","css","javascript"].includes(file.lang);if(isWeb){if(!preview({type:"html",html:webHtml(),title:"معاينة مشروع الويب"}))status.textContent="اسمح بالنوافذ المنبثقة لفتح المعاينة.";return;}const selected=LANGUAGES.find(x=>x[0]===file.lang);if(!selected){status.textContent="اختر لغة تنفيذ مدعومة.";return;}const win=window.open("about:blank","_blank");if(!win){status.textContent="اسمح بالنوافذ المنبثقة أولاً.";return;}$("#ideRun").disabled=true;status.textContent="جارٍ تشغيل الكود...";try{const {data:{session}}=await supabase.auth.getSession();if(!session?.access_token)throw Error("سجّل الدخول أولاً.");const r=await fetch("/api/code/run",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({compiler:selected[2],code:file.code,input:$("#ideStdin").value})});const data=await r.json();if(!r.ok)throw Error(data.message||data.error||"فشل التنفيذ.");const ex=data.execution||{};localStorage.setItem("devutills:preview:result",JSON.stringify({type:"output",title:"نتيجة تشغيل البرنامج",output:[ex.output,ex.error?"stderr:\n"+ex.error:""].filter(Boolean).join("\n")||"اكتمل التنفيذ دون مخرجات.",status:ex.status,exitCode:ex.exit_code,metrics:ex.time?"وقت التنفيذ: "+ex.time+"s":""}));win.location.href="/preview.html?token=result";status.textContent="تم التنفيذ وفتح النتيجة في صفحة مستقلة.";}catch(e){win.close();status.textContent=e.message;}finally{$("#ideRun").disabled=false;}};
+ tabs();await editor();load();
+}};
