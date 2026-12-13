@@ -10,7 +10,7 @@ import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboa
 import { initPlatformAssistant } from "./modules/platform-assistant.js?v=1.0.0";
 import { initI18n } from "./modules/i18n.js?v=1.0.1";
 import { supabase } from "./modules/supabase.js";
-import { getLocale } from "./modules/i18n.js?v=1.0.0";
+import { getLocale } from "./modules/i18n.js?v=1.0.1";
 let activeCategory = "all", searchQuery = "", activeTool = null, userProfessions = [];
 
 const PROFESSION_TOOL_ORDER = {
