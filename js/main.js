@@ -8,7 +8,7 @@ import { initAuth } from "./modules/auth.js";
 import { initOnboarding } from "./modules/onboarding.js?v=1.1.0";
 import { initDashboard, openDashboard, saveToolProject } from "./modules/dashboard.js?v=1.3.0";
 import { initPlatformAssistant } from "./modules/platform-assistant.js?v=1.0.0";
-import { initI18n } from "./modules/i18n.js?v=1.0.0";
+import { initI18n } from "./modules/i18n.js?v=1.0.1";
 import { supabase } from "./modules/supabase.js";
 import { getLocale } from "./modules/i18n.js?v=1.0.0";
 let activeCategory = "all", searchQuery = "", activeTool = null, userProfessions = [];
