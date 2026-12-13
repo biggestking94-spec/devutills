@@ -80,7 +80,19 @@
 
   let proEditorView = null;
   let proEditorFiles = {};
-  let proActiveFile = "";\n  let parentEditorFiles = null;\n\n  window.addEventListener("message", (event) => {\n    if (event.source !== window.parent || event.data?.type !== "fordev:storage-init") return;\n    try { parentEditorFiles = event.data.value ? JSON.parse(event.data.value) : {}; } catch { parentEditorFiles = {}; }\n    if (parentEditorFiles && typeof parentEditorFiles === "object") {\n      proEditorFiles = parentEditorFiles;\n      if (!proActiveFile || !(proActiveFile in proEditorFiles)) proActiveFile = Object.keys(proEditorFiles)[0] || "";\n      renderProEditorTabs();\n      mountCodeEditorInstance(document.getElementById("fdProEditorHost"), proActiveFile);\n    }\n  });
+  let proActiveFile = "";
+  let parentEditorFiles = null;
+
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent || event.data?.type !== "fordev:storage-init") return;
+    try { parentEditorFiles = event.data.value ? JSON.parse(event.data.value) : {}; } catch { parentEditorFiles = {}; }
+    if (parentEditorFiles && typeof parentEditorFiles === "object") {
+      proEditorFiles = parentEditorFiles;
+      if (!proActiveFile || !(proActiveFile in proEditorFiles)) proActiveFile = Object.keys(proEditorFiles)[0] || "";
+      renderProEditorTabs();
+      mountCodeEditorInstance(document.getElementById("fdProEditorHost"), proActiveFile);
+    }
+  });
 
   let state = {
     toolId: "syntax",
@@ -1367,8 +1379,8 @@
         }
       }
     } catch {}
-    proEditorFiles = {};
-    proActiveFile = "";
+    proEditorFiles = parentEditorFiles && typeof parentEditorFiles === "object" ? parentEditorFiles : {};
+    proActiveFile = Object.keys(proEditorFiles)[0] || "";
   }
 
   function saveProEditorFiles() {
@@ -1378,7 +1390,15 @@
       } else {
         localStorage.removeItem(EDITOR_STORAGE_KEY);
       }
-    } catch {}
+    } catch {
+      try {
+        window.parent.postMessage({
+          type: "fordev:storage-save",
+          key: EDITOR_STORAGE_KEY,
+          value: JSON.stringify(proEditorFiles)
+        }, "*");
+      } catch {}
+    }
   }
 
   function getLangExtensionForFile(filename) {
