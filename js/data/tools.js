@@ -16,4 +16,4 @@ export const TOOLS = [
 {id:"web-bundler",name:"مجمع ملفات ويب",description:"ادمج HTML وCSS وJavaScript في ملف HTML واحد.",category:"developer",icon:"{ }",requiresPlan:"pro"},
 {id:"web-styler",name:"منسق الويب",description:"عاين صفحة HTML مع أنماط جاهزة وأنشئ ملف CSS.",category:"design",icon:"✧",requiresPlan:"pro"},
 {id:"currency-converter",name:"محول العملات",description:"اعرض أسعار الصرف المرجعية وحوّل بين العملات.",category:"business",icon:"⇄",requiresPlan:"pro"},
-{id:"code-translator",name:"محول اللغات البرمجية",description:"حوّل الشيفرة بين لغات برمجية مع توضيح الفروقات.",category:"developer",icon:"⇆",requiresPlan:"pro"}];
+{id:"code-translator",name:"محول اللغات البرمجية",description:"حوّل الشيفرة بين لغات برمجية مع توضيح الفروقات.",category:"developer",icon:"⇆",requiresPlan:"pro"},{id:"fordev-studio",name:"أدوات ومحرر ForDev",description:"أدوات تحويل الأكواد وتغليف المشاريع، مع محرر متعدد الملفات ومعاينة وتشغيل الأكواد.",category:"developer",icon:"</>",requiresPlan:"pro"}];
