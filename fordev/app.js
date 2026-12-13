@@ -7,7 +7,11 @@
   const DOT_WEBSITE_URL = "https://dot-website-poi.vercel.app/";
 
   const RUNNER_LANG_MAP = {
-    py: { language: "python", version: "3.14" },\n    c: { language: "c", version: "15" },\n    rb: { language: "ruby", version: "4.0" },\n    swift: { language: "swift", version: "6.4" },\n    kt: { language: "kotlin", version: "2.4" },
+    py: { language: "python", version: "3.14" },
+    c: { language: "c", version: "15" },
+    rb: { language: "ruby", version: "4.0" },
+    swift: { language: "swift", version: "6.4" },
+    kt: { language: "kotlin", version: "2.4" },
     php: { language: "php", version: "8.5" },
     java: { language: "java", version: "25" },
     cpp: { language: "c++", version: "15" },
