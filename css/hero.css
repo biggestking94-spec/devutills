@@ -405,3 +405,17 @@
 @media(max-width:600px){
   .hero-redesigned .hero-binary-frame#heroBinaryStage{width:88%!important;max-width:340px!important}
 }
+
+
+/* Animation-only mode: keep source pixels available to JS, never display the source photo */
+.hero-redesigned #heroBinaryReal{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+.hero-redesigned #heroBinarySettled{
+  opacity:1!important;
+}
+.hero-redesigned #heroBinaryLive{
+  pointer-events:none!important;
+}
