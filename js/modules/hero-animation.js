@@ -71,13 +71,8 @@
     const rect=host.getBoundingClientRect();
     width=Math.max(1,rect.width); height=Math.max(1,rect.height);
     dpr=Math.min(window.devicePixelRatio||1,1.5);
-    for(const canvas of [rain,figure]){
-      const w=canvas===rain?width:Math.min(width,720);
-      const h=canvas===rain?height:w*H/W;
-      canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
-      canvas.style.width=canvas===rain?"100%":w+"px";
-      canvas.style.height=canvas===rain?"100%":h+"px";
-    }
+    rain.width=Math.round(width*dpr); rain.height=Math.round(height*dpr);
+    figure.width=Math.round(W*dpr); figure.height=Math.round(H*dpr);
     rainCtx.setTransform(dpr,0,0,dpr,0,0);
     figureCtx.setTransform(dpr,0,0,dpr,0,0);
     drops=Array.from({length:Math.ceil(width/ FONT)},(_,i)=>({x:i*FONT,y:-Math.random()*height/FONT,speed:.55+Math.random()*1.1,trail:8+Math.random()*12}));
@@ -104,8 +99,6 @@
   }
 
   function drawFigure(progress,time) {
-    const rect=figure.getBoundingClientRect();
-    const scale=rect.width/W;
     figureCtx.clearRect(0,0,W,H);
     figureCtx.save();
     figureCtx.font='bold 10px "IBM Plex Mono",monospace';
