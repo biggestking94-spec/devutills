@@ -2,14 +2,14 @@
 .hero.hero-redesigned{
   min-height:540px;padding:24px;display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);
   gap:18px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));
-  border-radius:22px;background:linear-gradient(135deg,#071d1a 0%,#0b2924 48%,#071714 100%);
+  border-radius:22px;background:#000;
   box-shadow:0 24px 70px rgba(0,0,0,.22);isolation:isolate;
 }
 .hero-redesigned .hero-side{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-width:0}
 .hero-redesigned .hero-panel{
   position:relative;overflow:hidden;padding:22px;border-radius:17px;
   border:1px solid rgba(92,226,198,.28);
-  background:linear-gradient(145deg,rgba(19,116,99,.36),rgba(8,35,31,.92));
+  background:#080b0a;
   box-shadow:inset 0 1px rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.14);
 }
 .hero-redesigned .hero-panel:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(20,184,166,.12);filter:blur(42px);inset-inline-end:-65px;bottom:-95px;pointer-events:none}
@@ -25,7 +25,7 @@
 .hero-redesigned .usage-track{height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:13px}
 .hero-redesigned .usage-track span{display:block;width:62%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0e9f8d,#55e0c1);box-shadow:0 0 15px rgba(20,184,166,.4)}
 .hero-redesigned .usage-caption{display:flex;justify-content:space-between;margin-top:8px;color:#a9c9c0;font-size:10px}
-.hero-redesigned .hero-visual{position:relative;min-width:0;min-height:490px;overflow:hidden;border:1px solid rgba(76,218,190,.24);border-radius:18px;background:radial-gradient(ellipse at 52% 65%,rgba(12,122,103,.32),transparent 48%),linear-gradient(155deg,#09231f,#061411 72%);display:flex;flex-direction:column;justify-content:space-between}
+.hero-redesigned .hero-visual{position:relative;min-width:0;min-height:490px;overflow:hidden;border:1px solid rgba(76,218,190,.24);border-radius:18px;background:radial-gradient(ellipse at 52% 65%,rgba(12,122,103,.12),transparent 48%),#030605;display:flex;flex-direction:column;justify-content:space-between}
 .hero-redesigned .hero-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(20,184,166,.08),transparent 35%,rgba(20,184,166,.05));pointer-events:none}
 .hero-redesigned .hero-visual-copy{position:relative;z-index:3;padding:25px 28px 0;max-width:560px}
 .hero-redesigned .hero-visual-copy h1{font-size:clamp(25px,3vw,39px);line-height:1.45;margin:10px 0 5px;color:#f4fffc}
@@ -34,7 +34,7 @@
 .hero-redesigned .hero-visual-copy .primary-button{margin-top:14px;background:#14b8a6;color:#04231e}
 .hero-redesigned .matrix-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hero-redesigned #heroMatrix{position:absolute;inset:0;width:100%;height:100%;opacity:.68}
-.hero-redesigned .matrix-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#061411 0%,transparent 25%,transparent 80%,#061411 100%),linear-gradient(90deg,#061411 0%,transparent 24%,transparent 85%,#061411 100%)}
+.hero-redesigned .matrix-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,transparent 25%,transparent 80%,#000 100%),linear-gradient(90deg,#000 0%,transparent 24%,transparent 85%,#000 100%)}
 .hero-redesigned .developer-scene{position:absolute;width:min(94%,650px);height:auto;left:50%;bottom:-2%;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 0 9px rgba(45,226,194,.5));}
 .hero-redesigned .developer-scene .scene-line{fill:none;stroke:#42d8bd;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .hero-redesigned .developer-scene .scene-soft{fill:none;stroke:#168f7d;stroke-width:5;opacity:.34;filter:blur(4px)}
