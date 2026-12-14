@@ -288,3 +288,52 @@
   .hero-redesigned .hero-binary-controls{inset-inline:5px;bottom:5px}
   .hero-redesigned .hero-binary-replay{padding:4px 7px}
 }
+
+
+/* Final binary animation sizing: centered landscape frame inside the tall mobile slot */
+.hero-redesigned .hero-animation-slot{position:relative;display:block;min-height:0}
+.hero-redesigned #heroBinaryStage{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:block;
+  width:min(86%,552px);
+  height:auto;
+  aspect-ratio:552 / 375;
+  min-width:0;
+  min-height:0;
+  max-height:82%;
+  overflow:hidden;
+  isolation:isolate;
+  background:#000;
+}
+.hero-redesigned #heroBinaryReal,
+.hero-redesigned #heroBinarySettled,
+.hero-redesigned #heroBinaryLive{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:fill;
+}
+.hero-redesigned .hero-binary-controls{
+  position:absolute;
+  z-index:4;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:4px 7px;
+  box-sizing:border-box;
+  background:linear-gradient(transparent,rgba(0,0,0,.75));
+}
+.hero-redesigned .hero-binary-status{font-size:clamp(7px,.85vw,10px)}
+.hero-redesigned .hero-binary-replay{font-size:clamp(7px,.8vw,10px);padding:4px 8px}
+@media(max-width:600px){
+  .hero-redesigned #heroBinaryStage{
+    width:88%;
+    max-height:76%;
+  }
+}
