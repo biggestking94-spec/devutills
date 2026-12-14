@@ -68,7 +68,7 @@ function resetLook(){
 }
 function reveal(instant){
  if(instant)real.style.transition=cs.style.transition='none';
- real.style.opacity=.9;cs.style.opacity=.55;
+ real.style.opacity=0;cs.style.opacity=1;
  if(instant){void wrap.offsetWidth;real.style.transition=cs.style.transition=''}
  label.textContent='اكتملت الصورة';revealed=true;
 }
