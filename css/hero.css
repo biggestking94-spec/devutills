@@ -337,3 +337,71 @@
     max-height:76%;
   }
 }
+
+
+/* Guaranteed visible artwork fallback + compact centered animation */
+.hero-redesigned .hero-animation-slot{
+  display:grid!important;
+  place-items:center!important;
+  position:relative!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.hero-redesigned .hero-binary-frame#heroBinaryStage{
+  position:relative!important;
+  inset:auto!important;
+  left:auto!important;
+  top:auto!important;
+  transform:none!important;
+  width:88%!important;
+  max-width:440px!important;
+  height:auto!important;
+  max-height:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  aspect-ratio:552 / 375!important;
+  margin:auto!important;
+  overflow:hidden!important;
+  background:#000!important;
+}
+.hero-redesigned .hero-binary-frame #heroBinaryReal{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:fill!important;
+  opacity:1!important;
+  z-index:1!important;
+}
+.hero-redesigned .hero-binary-frame #heroBinarySettled{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  opacity:.72!important;
+  z-index:2!important;
+}
+.hero-redesigned .hero-binary-frame #heroBinaryLive{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  z-index:3!important;
+  pointer-events:none!important;
+}
+.hero-redesigned .hero-binary-frame .hero-binary-controls{
+  position:absolute!important;
+  z-index:4!important;
+  inset-inline:6px!important;
+  bottom:5px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+}
+@media(max-width:600px){
+  .hero-redesigned .hero-binary-frame#heroBinaryStage{width:88%!important;max-width:340px!important}
+}
