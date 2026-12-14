@@ -61,3 +61,44 @@
 @media(max-width:600px){
  .hero-redesigned .binary-figure{width:115%;max-width:none;bottom:1%}
 }
+
+/* Hero layout: keep all three panels on one horizontal row at every viewport */
+.hero.hero-redesigned{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.65fr);align-items:stretch;min-height:410px;gap:12px}
+.hero-redesigned .hero-side{display:contents}
+.hero-redesigned .hero-panel{min-width:0;min-height:100%;padding:clamp(9px,1.5vw,20px)}
+.hero-redesigned .projects-preview,.hero-redesigned .plan-preview{display:flex;flex-direction:column;justify-content:center}
+.hero-redesigned .hero-visual{min-width:0;min-height:410px;height:100%;display:flex;flex-direction:column;justify-content:flex-start}
+.hero-redesigned .hero-visual-copy{padding:clamp(12px,1.8vw,24px);max-width:100%}
+.hero-redesigned .hero-visual-copy h1{font-size:clamp(17px,2.1vw,32px)}
+.hero-redesigned .hero-visual-copy p{font-size:clamp(9px,.9vw,12px)}
+.hero-redesigned .hero-animation-slot{position:relative;flex:1;min-height:155px;margin:10px 12px 12px;border:1px dashed rgba(76,218,190,.25);border-radius:13px;background:radial-gradient(ellipse at center,rgba(20,184,166,.055),transparent 68%),#030303;display:grid;place-items:center;overflow:hidden}
+.hero-redesigned .animation-slot-label{font:9px "IBM Plex Mono",monospace;letter-spacing:2px;color:rgba(113,204,183,.35)}
+.hero-redesigned .hero-panel h2{font-size:clamp(12px,1.35vw,20px)}
+.hero-redesigned .hero-panel p{font-size:clamp(9px,.8vw,11px)}
+.hero-redesigned .project-mini{font-size:clamp(8px,.8vw,11px);padding:7px}
+.hero-redesigned .project-mini small{font-size:clamp(7px,.65vw,9px)}
+.hero-redesigned .plan-name{font-size:clamp(10px,1vw,14px)}
+.hero-redesigned .plan-pill{font-size:clamp(8px,.7vw,10px);padding:4px 6px}
+@media(max-width:900px){.hero.hero-redesigned{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);padding:10px;gap:8px;min-height:350px}.hero-redesigned .hero-visual{grid-row:auto;min-height:350px}.hero-redesigned .hero-side{display:contents}.hero-redesigned .hero-panel{min-height:0}}
+@media(max-width:600px){
+.hero.hero-redesigned{grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.2fr);padding:7px;gap:6px;min-height:300px;border-radius:13px}
+.hero-redesigned .hero-panel{padding:7px;border-radius:10px}
+.hero-redesigned .hero-visual{min-height:300px;border-radius:10px}
+.hero-redesigned .hero-visual-copy{padding:9px 8px 0}
+.hero-redesigned .hero-visual-copy h1{font-size:clamp(12px,3.3vw,18px);line-height:1.5}
+.hero-redesigned .hero-visual-copy p{font-size:8px;line-height:1.6}
+.hero-redesigned .hero-visual-copy .eyebrow{font-size:7px}
+.hero-redesigned .hero-visual-copy .primary-button{font-size:8px;padding:6px 7px;margin-top:7px}
+.hero-redesigned .hero-panel h2{font-size:clamp(10px,2.5vw,14px);line-height:1.5}
+.hero-redesigned .hero-panel p{font-size:8px;line-height:1.55}
+.hero-redesigned .panel-kicker{font-size:7px;letter-spacing:.5px}
+.hero-redesigned .project-mini-list{gap:4px;margin-top:8px}
+.hero-redesigned .project-mini{display:block;padding:5px;font-size:8px;line-height:1.5}
+.hero-redesigned .project-mini small{display:block;font-size:6px;margin-top:3px}
+.hero-redesigned .plan-row{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:8px}
+.hero-redesigned .plan-name{font-size:9px}
+.hero-redesigned .plan-pill{font-size:7px}
+.hero-redesigned .usage-caption{font-size:7px;gap:3px}
+.hero-redesigned .hero-animation-slot{min-height:120px;margin:7px 6px 6px}
+.hero-redesigned .animation-slot-label{font-size:6px;letter-spacing:.5px}
+}
