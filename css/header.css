@@ -40,3 +40,5 @@
 @media(max-width:900px){.hero-redesigned .hero-visual{aspect-ratio:1.02}}
 @media(max-width:600px){.hero-redesigned .hero-visual{aspect-ratio:.88}.hero-binary-frame{width:100%}.hero-binary-controls{inset:auto 5px 5px 5px!important}.hero-binary-status{font-size:7px}.hero-binary-replay{font-size:7px;padding:4px 7px}}
 @media(prefers-reduced-motion:reduce){.hero-binary-frame #heroBinaryReal,.hero-binary-frame canvas{transition:none}}
+
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
