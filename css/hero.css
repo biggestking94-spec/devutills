@@ -419,3 +419,19 @@
 .hero-redesigned #heroBinaryLive{
   pointer-events:none!important;
 }
+
+
+/* Replay by clicking the animation itself; no visible status or replay button */
+.hero-redesigned #heroBinaryStage{
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-redesigned #heroBinaryStage:focus-visible{
+  outline:1px solid rgba(56,245,197,.65);
+  outline-offset:4px;
+}
+.hero-redesigned .hero-binary-controls,
+.hero-redesigned .hero-binary-status,
+.hero-redesigned .hero-binary-replay{
+  display:none!important;
+}
