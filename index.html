@@ -62,7 +62,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css?v=1.6.2"><link rel="stylesheet" href="./css/motion.css?v=1.0.0"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0"><link rel="stylesheet" href="./css/onboarding.css?v=1.1.0"><link rel="stylesheet" href="./css/hero.css?v=1.1.0"><link rel="stylesheet" href="./css/header.css?v=1.1.0">
+<link rel="stylesheet" href="./css/themes.css?v=2.0.0"><link rel="stylesheet" href="./css/style.css?v=1.6.2"><link rel="stylesheet" href="./css/motion.css?v=1.0.0"><link rel="stylesheet" href="./css/responsive.css?v=1.2.2"><link rel="stylesheet" href="./css/auth.css?v=2.2.0"><link rel="stylesheet" href="./css/dashboard.css?v=1.2.0"><link rel="stylesheet" href="./css/onboarding.css?v=1.1.0"><link rel="stylesheet" href="./css/hero.css?v=1.1.0"><link rel="stylesheet" href="./css/header.css?v=1.1.0"><link rel="stylesheet" href="./css/creative-dashboard.css?v=1.0.0">
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -84,34 +84,26 @@
 <button class="icon-button mobile-menu" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <button class="auth-open" id="authOpen" type="button">تسجيل الدخول</button>
 </div></header>
-<section class="page-view" id="homeView"><div class="hero hero-redesigned">
-  <div class="hero-side">
-    <article class="hero-panel projects-preview">
-      <span class="panel-kicker">YOUR WORKSPACE</span>
-      <h2>لوحة تعرض المشاريع</h2>
-      <p>مساحة منظمة لمتابعة أعمالك والعودة إلى مشاريعك بسرعة.</p>
-      <div class="project-mini-list">
-        <div class="project-mini"><span>مشروعك القادم</span><small>READY TO BUILD</small></div>
-        <div class="project-mini"><span>أدواتك المفضلة</span><small>QUICK ACCESS</small></div>
-      </div>
-    </article>
-    <article class="hero-panel plan-preview">
-      <span class="panel-kicker">YOUR PLAN</span>
-      <h2>الخطة الحالية</h2>
-      <div class="plan-row"><span class="plan-name">BUSINESS</span><span class="plan-pill">نشطة</span></div>
-      <div class="usage-track"><span></span></div>
-      <div class="usage-caption"><span>الاستخدام الحالي</span><span>62%</span></div>
-      <p style="margin-top:12px">تابع استخدامك وأدر أدواتك من مساحة واحدة.</p>
-    </article>
+<section class="page-view" id="homeView"><section class="creative-dashboard" aria-label="لوحة Devutills الرئيسية">
+  <div class="creative-welcome">
+    <div><span class="eyebrow">YOUR CREATIVE WORKSPACE</span><h1>مرحباً بك في <em>Devutills</em></h1><p>مساحتك لبناء الأفكار، تنظيم المشاريع، والوصول إلى أدواتك من مكان واحد.</p></div>
+    <span class="welcome-mark" aria-hidden="true">&lt;/&gt;</span>
   </div>
-  <div class="hero-visual">
+  <div class="creative-main-stage">
+    <div class="stage-topline"><span class="stage-status"><i></i> DEVUTILLS STUDIO</span><span class="stage-hint">اضغط على الشعار لإعادة تشغيل الحركة</span></div>
     <div class="hero-animation-slot" aria-label="أنيميشن شعار Devutills">
       <div class="hero-brand-stage" id="heroBrandStage" role="button" tabindex="0" aria-label="اضغط لإعادة تشغيل شعار Devutills">
         <canvas id="heroBrandCanvas" aria-hidden="true"></canvas>
       </div>
     </div>
+    <div class="stage-caption"><span>CREATE</span><b>·</b><span>BUILD</span><b>·</b><span>INNOVATE</span></div>
   </div>
-</div>
+  <div class="creative-info-grid">
+    <article class="creative-info-card projects-card"><div class="creative-card-head"><span class="creative-card-icon">▦</span><span class="panel-kicker">YOUR WORKSPACE</span></div><h2>مشاريعك</h2><p>اجمع أعمالك وأفكارك في مساحة منظمة، وارجع إليها عندما تريد مواصلة البناء.</p><div class="creative-card-foot"><span>مساحة مشاريعك</span><b>↗</b></div></article>
+    <article class="creative-info-card tools-card"><div class="creative-card-head"><span class="creative-card-icon">&lt;/&gt;</span><span class="panel-kicker">TOOLKIT</span></div><h2>الأدوات</h2><p>مجموعة أدوات عملية تساعدك على إنجاز مهامك بسرعة وكفاءة.</p><div class="creative-card-foot"><span>استكشف الأدوات</span><b>↗</b></div></article>
+    <article class="creative-info-card plan-card"><div class="creative-card-head"><span class="creative-card-icon">◇</span><span class="panel-kicker">YOUR PLAN</span></div><h2>الخطة والاشتراك</h2><div class="plan-row"><span class="plan-name">إدارة خطتك</span><span class="plan-pill">حسابك</span></div><p>تابع مستوى الوصول والميزات المتاحة في حسابك.</p><div class="creative-card-foot"><span>تفاصيل الاشتراك</span><b>↗</b></div></article>
+  </div>
+</section>
 <div class="section-heading"><div><span class="eyebrow">QUICK ACCESS</span><h2>ابدأ من هنا</h2></div><button class="text-button" data-view="all-tools">عرض كل الأدوات ←</button></div><div class="tool-grid" id="featuredTools"></div>
 <div class="section-heading categories-heading"><div><span class="eyebrow">WORKSPACE</span><h2>تصفح حسب التصنيف</h2></div></div><div class="category-grid">
 <button class="category-card" data-category="text"><span class="category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14M8 19h8"/></svg></span><strong>أدوات النصوص</strong><small>تنظيف النصوص ومعالجتها</small><b>←</b></button>
