@@ -12,7 +12,7 @@
   background:#080b0a;
   box-shadow:inset 0 1px rgba(255,255,255,.07),0 12px 30px rgba(0,0,0,.14);
 }
-.hero-redesigned .hero-panel:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(20,184,166,.12);filter:blur(42px);inset-inline-end:-65px;bottom:-95px;pointer-events:none}
+.hero-redesigned .hero-panel:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(56,189,248,.12);filter:blur(42px);inset-inline-end:-65px;bottom:-95px;pointer-events:none}
 .hero-redesigned .panel-kicker{font:10px "IBM Plex Mono";letter-spacing:1.4px;color:#65d8c0}
 .hero-redesigned .hero-panel h2{font-size:clamp(17px,2vw,22px);margin:9px 0 5px;color:#f2fffb}
 .hero-redesigned .hero-panel p{font-size:11px;line-height:1.9;color:#a9c9c0;margin:0}
@@ -21,28 +21,28 @@
 .hero-redesigned .project-mini small{color:#83b7a9;font:9px "IBM Plex Mono"}
 .hero-redesigned .plan-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
 .hero-redesigned .plan-name{font:600 14px "IBM Plex Mono";color:#effff9}
-.hero-redesigned .plan-pill{padding:5px 9px;border-radius:20px;background:rgba(20,184,166,.18);border:1px solid rgba(89,223,196,.25);color:#7ce5cf;font-size:10px}
+.hero-redesigned .plan-pill{padding:5px 9px;border-radius:20px;background:rgba(56,189,248,.18);border:1px solid rgba(89,223,196,.25);color:#7ce5cf;font-size:10px}
 .hero-redesigned .usage-track{height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:13px}
-.hero-redesigned .usage-track span{display:block;width:62%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0e9f8d,#55e0c1);box-shadow:0 0 15px rgba(20,184,166,.4)}
+.hero-redesigned .usage-track span{display:block;width:62%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0e9f8d,#55e0c1);box-shadow:0 0 15px rgba(56,189,248,.4)}
 .hero-redesigned .usage-caption{display:flex;justify-content:space-between;margin-top:8px;color:#a9c9c0;font-size:10px}
-.hero-redesigned .hero-visual{position:relative;min-width:0;min-height:490px;overflow:hidden;border:1px solid rgba(76,218,190,.24);border-radius:18px;background:radial-gradient(ellipse at 52% 65%,rgba(12,122,103,.12),transparent 48%),#030605;display:flex;flex-direction:column;justify-content:space-between}
-.hero-redesigned .hero-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(20,184,166,.08),transparent 35%,rgba(20,184,166,.05));pointer-events:none}
+.hero-redesigned .hero-visual{position:relative;min-width:0;min-height:490px;overflow:hidden;border:1px solid rgba(56,189,248,.24);border-radius:18px;background:radial-gradient(ellipse at 52% 65%,rgba(12,122,103,.12),transparent 48%),#030605;display:flex;flex-direction:column;justify-content:space-between}
+.hero-redesigned .hero-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(56,189,248,.08),transparent 35%,rgba(56,189,248,.05));pointer-events:none}
 .hero-redesigned .hero-visual-copy{position:relative;z-index:3;padding:25px 28px 0;max-width:560px}
 .hero-redesigned .hero-visual-copy h1{font-size:clamp(25px,3vw,39px);line-height:1.45;margin:10px 0 5px;color:#f4fffc}
-.hero-redesigned .hero-visual-copy h1 em{font-style:normal;color:#4dd7bc}
+.hero-redesigned .hero-visual-copy h1 em{font-style:normal;color:#38bdf8}
 .hero-redesigned .hero-visual-copy p{font-size:12px;line-height:1.9;color:#a7c9c0;margin:0;max-width:450px}
-.hero-redesigned .hero-visual-copy .primary-button{margin-top:14px;background:#14b8a6;color:#04231e}
+.hero-redesigned .hero-visual-copy .primary-button{margin-top:14px;background:#0ea5e9;color:#04231e}
 .hero-redesigned .matrix-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hero-redesigned #heroMatrix{position:absolute;inset:0;width:100%;height:100%;opacity:.68}
 .hero-redesigned .matrix-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,transparent 25%,transparent 80%,#000 100%),linear-gradient(90deg,#000 0%,transparent 24%,transparent 85%,#000 100%)}
 .hero-redesigned .developer-scene{position:absolute;width:min(94%,650px);height:auto;left:50%;bottom:-2%;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 0 9px rgba(45,226,194,.5));}
-.hero-redesigned .developer-scene .scene-line{fill:none;stroke:#42d8bd;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.hero-redesigned .developer-scene .scene-soft{fill:none;stroke:#168f7d;stroke-width:5;opacity:.34;filter:blur(4px)}
-.hero-redesigned .developer-scene .scene-fill{fill:rgba(11,104,89,.2);stroke:#42d8bd;stroke-width:2.2;stroke-linejoin:round}
+.hero-redesigned .developer-scene .scene-line{fill:none;stroke:#38bdf8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hero-redesigned .developer-scene .scene-soft{fill:none;stroke:#0369a1;stroke-width:5;opacity:.34;filter:blur(4px)}
+.hero-redesigned .developer-scene .scene-fill{fill:rgba(11,104,89,.2);stroke:#38bdf8;stroke-width:2.2;stroke-linejoin:round}
 .hero-redesigned .developer-scene .scene-highlight{stroke:#9af8e2;stroke-width:1.4;fill:none;opacity:.9}
 .hero-redesigned .developer-scene .scene-draw{stroke-dasharray:900;stroke-dashoffset:900;animation:dev-scene-draw 2.4s 0.25s cubic-bezier(.5,0,.2,1) forwards}
 .hero-redesigned .developer-scene .scene-fade{opacity:0;animation:dev-scene-fade 1s 1.25s ease forwards}
-.hero-redesigned .scene-glow{position:absolute;bottom:7%;left:50%;width:62%;height:20px;transform:translateX(-50%);border-radius:50%;background:#14b8a6;filter:blur(28px);opacity:.25}
+.hero-redesigned .scene-glow{position:absolute;bottom:7%;left:50%;width:62%;height:20px;transform:translateX(-50%);border-radius:50%;background:#0ea5e9;filter:blur(28px);opacity:.25}
 @keyframes dev-scene-draw{to{stroke-dashoffset:0}}
 @keyframes dev-scene-fade{to{opacity:1}}
 @media(max-width:900px){.hero.hero-redesigned{grid-template-columns:1fr;min-height:0}.hero-redesigned .hero-visual{min-height:470px;grid-row:1}.hero-redesigned .hero-side{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.hero-redesigned .hero-panel{min-height:190px}}
@@ -53,7 +53,7 @@
 .hero-redesigned .binary-figure{
  position:absolute;z-index:2;left:50%;bottom:-1%;transform:translateX(-50%);
  width:min(100%,720px);height:auto;aspect-ratio:720/520;pointer-events:none;
- filter:drop-shadow(0 0 12px rgba(49,222,190,.25));
+ filter:drop-shadow(0 0 12px rgba(56,189,248,.25));
 }
 .hero-redesigned .matrix-stage #heroMatrix{z-index:0}
 .hero-redesigned .matrix-stage .matrix-vignette{z-index:1}
@@ -71,7 +71,7 @@
 .hero-redesigned .hero-visual-copy{padding:clamp(12px,1.8vw,24px);max-width:100%}
 .hero-redesigned .hero-visual-copy h1{font-size:clamp(17px,2.1vw,32px)}
 .hero-redesigned .hero-visual-copy p{font-size:clamp(9px,.9vw,12px)}
-.hero-redesigned .hero-animation-slot{position:relative;flex:1;min-height:155px;margin:10px 12px 12px;border:1px dashed rgba(76,218,190,.25);border-radius:13px;background:radial-gradient(ellipse at center,rgba(20,184,166,.055),transparent 68%),#030303;display:grid;place-items:center;overflow:hidden}
+.hero-redesigned .hero-animation-slot{position:relative;flex:1;min-height:155px;margin:10px 12px 12px;border:1px dashed rgba(56,189,248,.25);border-radius:13px;background:radial-gradient(ellipse at center,rgba(56,189,248,.055),transparent 68%),#030303;display:grid;place-items:center;overflow:hidden}
 .hero-redesigned .animation-slot-label{font:9px "IBM Plex Mono",monospace;letter-spacing:2px;color:rgba(113,204,183,.35)}
 .hero-redesigned .hero-panel h2{font-size:clamp(12px,1.35vw,20px)}
 .hero-redesigned .hero-panel p{font-size:clamp(9px,.8vw,11px)}
@@ -152,7 +152,7 @@
  margin:0;
  border:0;
  border-radius:inherit;
- background:radial-gradient(ellipse at 50% 52%,rgba(20,184,166,.08),transparent 65%),#030303;
+ background:radial-gradient(ellipse at 50% 52%,rgba(56,189,248,.08),transparent 65%),#030303;
  display:grid;
  place-items:center;
  overflow:hidden;
@@ -270,7 +270,7 @@
 }
 .hero-redesigned .hero-binary-replay{
   pointer-events:auto;
-  border:1px solid rgba(76,218,190,.35);
+  border:1px solid rgba(56,189,248,.35);
   border-radius:999px;
   padding:6px 10px;
   color:#75e4ce;
@@ -281,7 +281,7 @@
 }
 .hero-redesigned .hero-binary-replay:hover{
   background:rgba(10,70,59,.9);
-  border-color:#38f5c5;
+  border-color:#38bdf8;
 }
 @media(max-width:600px){
   .hero-redesigned #heroBinaryStage{width:100%;height:100%}
@@ -427,11 +427,32 @@
   -webkit-tap-highlight-color:transparent;
 }
 .hero-redesigned #heroBinaryStage:focus-visible{
-  outline:1px solid rgba(56,245,197,.65);
+  outline:1px solid rgba(56,189,248,.65);
   outline-offset:4px;
 }
 .hero-redesigned .hero-binary-controls,
 .hero-redesigned .hero-binary-status,
 .hero-redesigned .hero-binary-replay{
   display:none!important;
+}
+
+/* Devutills particle wordmark animation — Cyber Blue */
+.hero-redesigned .hero-animation-slot{
+ position:relative!important;display:grid!important;place-items:center!important;
+ min-width:0!important;min-height:0!important;overflow:hidden!important;
+ background:radial-gradient(ellipse at 50% 50%,rgba(56,189,248,.18),transparent 67%),#080B14!important;
+ border:1px solid rgba(56,189,248,.22)!important;
+ box-shadow:inset 0 0 42px rgba(56,189,248,.07),0 0 28px rgba(56,189,248,.08);
+}
+.hero-redesigned .hero-brand-stage{
+ position:relative;width:100%;height:100%;min-width:0;min-height:190px;
+ display:grid;place-items:center;overflow:hidden;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.hero-redesigned #heroBrandCanvas{display:block;width:100%;height:100%}
+.hero-redesigned .hero-brand-stage:focus-visible{
+ outline:2px solid #38BDF8;outline-offset:-5px;border-radius:12px;
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-redesigned .hero-animation-slot{box-shadow:inset 0 0 35px rgba(56,189,248,.12)}
 }
