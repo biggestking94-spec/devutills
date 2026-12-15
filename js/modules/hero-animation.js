@@ -1,8 +1,8 @@
 (()=>{
 const SW=552,SH=375,GAIN=1.7;
 const $=id=>document.getElementById(id);
-const wrap=$('heroBinaryStage'),real=$('heroBinaryReal'),cs=$('heroBinarySettled'),cd=$('heroBinaryLive'),label=$('heroBinaryLabel'),btn=$('heroBinaryReplay');
-if(!wrap||!real||!cs||!cd||!label||!btn||wrap.dataset.initialized)return;
+const wrap=$('heroBinaryStage'),real=$('heroBinaryReal'),cs=$('heroBinarySettled'),cd=$('heroBinaryLive');
+if(!wrap||!real||!cs||!cd||wrap.dataset.initialized)return;
 wrap.dataset.initialized='true';
 const sx=cs.getContext('2d'),dx=cd.getContext('2d');
 const STAGES=[
@@ -70,7 +70,7 @@ function reveal(instant){
  if(instant)real.style.transition=cs.style.transition='none';
  real.style.opacity=0;cs.style.opacity=1;
  if(instant){void wrap.offsetWidth;real.style.transition=cs.style.transition=''}
- label.textContent='اكتملت الصورة';revealed=true;
+ revealed=true;
 }
 function frame(now){
  const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
@@ -95,12 +95,12 @@ function frame(now){
   dx.drawImage(HEAD[p>.85?c.d:((t*11|0)+c.i)&1],Math.round(c.i*cw),Math.round((-3+(c.j+3)*p)*ch));
  }
  let s=-1;for(let k=0;k<STAGES.length;k++)if(t>=STAGES[k].t+.3)s=k;
- if(!revealed&&s!==shown){shown=s;label.textContent=s<0?'':'الآن: '+STAGES[s].n}
+ if(!revealed&&s!==shown){shown=s;}
  if(revealed&&rv>=1&&!active.length){dx.clearRect(0,0,cd.width,cd.height);return}
  raf=requestAnimationFrame(frame);
 }
 function start(){
- cancelAnimationFrame(raf);build();resetLook();revealed=false;shown=-2;label.textContent='';
+ cancelAnimationFrame(raf);build();resetLook();revealed=false;shown=-2;
  sx.clearRect(0,0,cs.width,cs.height);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
   for(const c of cells)sx.drawImage(sprite(c.d,c.r,c.g,c.b),Math.round(c.i*cw),Math.round(c.j*ch));
@@ -108,7 +108,8 @@ function start(){
  }
  t0=last=performance.now();raf=requestAnimationFrame(frame);
 }
-btn.addEventListener('click',start);
+wrap.addEventListener('click',start);
+wrap.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();start()}});
 addEventListener('resize',()=>{
  clearTimeout(timer);timer=setTimeout(()=>{if(Math.abs(wrap.clientWidth-lastW)>2)start()},300);
 });
